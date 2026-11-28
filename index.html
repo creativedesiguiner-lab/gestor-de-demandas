@@ -261,6 +261,24 @@ body.fm #app,body.fm .tabs,body.fm .modal{display:none!important}
 .pfe{color:#dc2626;font-size:14px;min-height:18px;margin-bottom:8px}
 .pfs{width:100%;justify-content:center}
 .pfok{width:64px;height:64px;border-radius:50%;background:var(--grad);color:var(--onpri,#fff);display:grid;place-items:center;font-size:32px;font-weight:800;margin:0 auto 14px}
+/* Processos organizados por etapa */
+#procs{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));align-items:stretch}
+#procs .pcard{width:auto;min-width:0;max-width:none;min-height:0;height:auto!important;resize:none;overflow:visible;gap:10px}
+#procs .stage-card{border-top:4px solid var(--pri)}
+#procs .stage-mark{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+#procs .stage-no{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--act);color:var(--pri);font-size:14px}
+#procs .stage-card label{gap:7px}
+#procs .stage-card input{font-weight:750;font-size:16px}
+#procs .stage-card textarea{min-height:330px;line-height:1.55;white-space:pre-wrap;resize:vertical}
+#procs .custom-card textarea{min-height:180px;resize:vertical}
+.proutine{margin:0 8px 18px}
+.proutine h3{margin-bottom:6px}
+.proutine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.proutine-item{background:var(--col);border-radius:16px;padding:14px}
+.proutine-item b{display:block;margin-bottom:6px}
+.proutine-item ul{margin:0;padding-left:19px;color:var(--muted);line-height:1.55;font-size:13px}
+@media(max-width:1050px){#procs{grid-template-columns:repeat(2,minmax(240px,1fr))}}
+@media(max-width:650px){#procs,.proutine-grid{grid-template-columns:1fr}#procs .stage-card textarea{min-height:260px}}
 </style>
 </head>
 <body>
@@ -306,7 +324,8 @@ body.fm #app,body.fm .tabs,body.fm .modal{display:none!important}
  <div class="card"><div id="insList"></div></div>
 </section>
 <section class="sec" id="v-processos">
- <div class="top"><div><h1>Processos</h1><div class="sub">Anote os processos da operação e crie as tags das demandas.</div></div><div id="pbtns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="szProc" title="Voltar os quadros ao tamanho padrão">↺ Tamanho padrão</button><button class="btn" id="pdfProc">⬇ Baixar PDF</button><button class="btn p" id="newProc">+ Novo processo</button></div></div>
+ <div class="top"><div><h1>Processos</h1><div class="sub">Acompanhe o trabalho da agência em nove etapas editáveis, do primeiro contato à renovação.</div></div><div id="pbtns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="szProc" title="Voltar os quadros ao tamanho padrão">↺ Tamanho padrão</button><button class="btn" id="pdfProc">⬇ Baixar PDF</button><button class="btn p" id="newProc">+ Novo processo</button></div></div>
+ <div class="card proutine"><h3>Rotina da agência</h3><div class="sub">Responsável por todas as etapas: você. Use os blocos para manter a operação organizada.</div><div class="proutine-grid"><div class="proutine-item"><b>Todo dia</b><ul><li>Revise prazos, mensagens e aprovações pendentes.</li><li>Escolha até três prioridades e reserve blocos de foco.</li><li>Atualize status, próxima ação e data de cada tarefa.</li></ul></div><div class="proutine-item"><b>Toda semana</b><ul><li>Planeje entregas, reuniões e aprovações por cliente.</li><li>Confira capacidade, dependências e riscos de prazo.</li><li>Feche a semana atualizando clientes e pendências.</li></ul></div><div class="proutine-item"><b>Todo mês</b><ul><li>Revise resultados e prioridades com cada cliente.</li><li>Confira pagamentos, esforço por cliente e capacidade.</li><li>Revise oportunidades, renovações e acessos ativos.</li></ul></div></div></div>
  <div class="seg" id="pseg" style="display:inline-flex;margin:0 8px 18px"><button class="on" data-ptab="proc">Processos</button><button data-ptab="tags">Tags</button></div>
  <div id="pbox"><div id="procs"></div></div>
  <div id="tbox" style="display:none">
@@ -449,7 +468,6 @@ async function publicForm(id){
   catch(e2){return msg('Não foi possível carregar o formulário. Recarregue a página para tentar de novo.')}}
  applyTheme(th);
  if(!f)return msg('Formulário não encontrado. O link pode estar incorreto ou o formulário foi removido.');
- if(f.color&&f.color.a)applyTheme({id:'custom',a:f.color.a,b:f.color.b||f.color.a});
  document.title=f.title||'Formulário';
  if(f.active===false)return msg('Este formulário não está recebendo respostas no momento.');
  var show=function(){
@@ -507,7 +525,19 @@ S=(REMOTE&&REMOTE.tasks)?REMOTE:null;
 var migrar=false;
 if(!S){try{var L=JSON.parse(localStorage.getItem(K));if(L&&L.tasks){S=L;migrar=true}}catch(e){}}
 if(!S){S=seed();migrar=true}
-function norm(){S.n=S.n||10;S.clients=S.clients||[];S.admin=S.admin||{login:'gg_adm',pass:''};S.appr=S.appr||[];S.apprG=S.apprG||[];S.tags=S.tags||[];S.ins=S.ins||[];S.forms=S.forms||[];S.formReplies=S.formReplies||[];S.formRepliesDel=S.formRepliesDel||[];S.proc=S.proc||[{id:S.n++,title:'',text:''}]}norm();
+var PROC_STAGES=[
+ {key:'lead',title:'1. Atrair e registrar contatos',text:'OBJETIVO\nRegistrar toda oportunidade e garantir um próximo passo.\n\nQUANDO COMEÇA\nChega uma indicação, mensagem, formulário ou outro contato.\n\nPASSO A PASSO\n1. Confirme o recebimento e combine quando retornará.\n2. Registre nome, empresa, canal, data, origem e necessidade.\n3. Anote serviço de interesse, prazo mencionado e contexto disponível.\n4. Defina a próxima ação e a data de retorno.\n5. Atualize o status após cada interação.\n\nCONCLUÍDO QUANDO\nO contato está registrado com próximo passo e data, ou foi encerrado com o motivo anotado.\n\nCHECKLIST\n[ ] Contato e canal registrados\n[ ] Necessidade e serviço anotados\n[ ] Próxima ação e data definidas\n[ ] Status atualizado'},
+ {key:'qualification',title:'2. Qualificar a oportunidade',text:'OBJETIVO\nConfirmar se a necessidade, o escopo e a capacidade da agência combinam.\n\nQUANDO COMEÇA\nO contato respondeu ou aceitou conversar.\n\nPASSO A PASSO\n1. Pergunte qual resultado de negócio ou comunicação a pessoa busca.\n2. Entenda público, oferta, canais e serviços desejados.\n3. Pergunte o que já foi tentado e quais resultados existem.\n4. Confirme prazo, verba prevista (se informada), decisor e aprovador.\n5. Identifique materiais, acessos, restrições e dependências.\n6. Compare o pedido com a capacidade e as competências disponíveis.\n7. Decida: preparar proposta, pedir dados faltantes, recomendar outro caminho ou não seguir.\n\nCONCLUÍDO QUANDO\nA decisão e o próximo passo ficam registrados. Dados desconhecidos são marcados como pendentes, sem suposições.\n\nCHECKLIST\n[ ] Objetivo e público entendidos\n[ ] Serviço e canais esclarecidos\n[ ] Prazo, verba e aprovador perguntados ou marcados como desconhecidos\n[ ] Dependências e restrições anotadas\n[ ] Decisão e retorno combinados'},
+ {key:'proposal',title:'3. Preparar e acompanhar a proposta',text:'OBJETIVO\nApresentar um escopo claro, com entregas, condições e critérios de sucesso.\n\nQUANDO COMEÇA\nA oportunidade foi qualificada.\n\nPASSO A PASSO\n1. Retome o diagnóstico e transforme necessidades em entregas verificáveis.\n2. Confira esforço, custos, capacidade e prazo antes de cotar.\n3. Descreva objetivo, atividades, quantidade/frequência e canais incluídos.\n4. Registre exclusões, dependências, cronograma, aprovações e medição.\n5. Inclua investimento e condições de pagamento acordados; não presuma valores.\n6. Revise nomes, datas, escopo, preço e validade.\n7. Envie a proposta, registre a versão e agende o acompanhamento.\n8. Formalize qualquer mudança de escopo antes de executá-la.\n\nCONCLUÍDO QUANDO\nA proposta foi aceita e arquivada, recusada ou encerrada como expirada.\n\nCHECKLIST\n[ ] Objetivo e entregas claros\n[ ] Incluídos, excluídos e dependências explícitos\n[ ] Preço, pagamento e datas conferidos\n[ ] Aprovação e medição descritas\n[ ] Versão enviada e retorno agendado'},
+ {key:'closing',title:'4. Formalizar o fechamento',text:'OBJETIVO\nRegistrar o acordo e deixar claro o que autoriza o início do trabalho.\n\nQUANDO COMEÇA\nO cliente aceita a proposta.\n\nPASSO A PASSO\n1. Confirme por escrito escopo, investimento, datas e aprovador.\n2. Providencie o contrato ou instrumento aplicável e arquive o aceite.\n3. Envie as instruções de pagamento previstas no acordo.\n4. Registre vencimentos, situação e documentos na pasta do cliente.\n5. Defina o marco de início: aceite, pagamento, materiais recebidos ou combinação acordada.\n6. Agende a reunião de início e envie a lista de materiais e acessos.\n7. Atualize a oportunidade para Fechado/Integração.\n\nCONCLUÍDO QUANDO\nO acordo está formalizado, as condições de início foram atendidas e o cliente sabe o próximo passo.\n\nCHECKLIST\n[ ] Proposta aceita e arquivada\n[ ] Instrumento contratual formalizado conforme aplicável\n[ ] Pagamento inicial conferido quando previsto\n[ ] Marco de início definido\n[ ] Reunião e pedido de materiais enviados'},
+ {key:'onboarding',title:'5. Integrar o cliente',text:'OBJETIVO\nReunir contexto, materiais, acessos e combinados antes de produzir.\n\nQUANDO COMEÇA\nAs condições de início foram atendidas.\n\nPASSO A PASSO\n1. Faça a reunião de início e confirme objetivos, escopo, papéis e datas.\n2. Registre produto, público, oferta, diferenciais, tom de voz e restrições.\n3. Peça identidade visual, materiais e histórico relevante ao serviço.\n4. Solicite somente os acessos necessários e teste se funcionam.\n5. Combine canal de comunicação, frequência e prazo de aprovação.\n6. Organize contrato, briefing, materiais e aprovações em pastas do cliente.\n7. Liste pendências com responsável e data; não trate silêncio como aprovação.\n8. Envie resumo do combinado e da primeira entrega.\n\nCONCLUÍDO QUANDO\nHá briefing suficiente, acessos necessários testados e calendário inicial combinado.\n\nCHECKLIST\n[ ] Objetivo, público e oferta confirmados\n[ ] Materiais e acessos necessários recebidos\n[ ] Aprovador e prazo de retorno definidos\n[ ] Canal e frequência de comunicação combinados\n[ ] Pendências e primeira entrega registrados'},
+ {key:'planning',title:'6. Planejar estratégia e calendário',text:'OBJETIVO\nConverter objetivos em ações priorizadas, datas e indicadores.\n\nQUANDO COMEÇA\nA integração terminou ou inicia um novo ciclo de planejamento.\n\nPASSO A PASSO\n1. Revise briefing, escopo, dados disponíveis e resultados anteriores.\n2. Defina o objetivo do período e como será medido; registre fonte e referência quando houver.\n3. Escolha público, mensagem, oferta, canais e iniciativas dentro do escopo.\n4. Liste entregas, prioridade, dependências e esforço.\n5. Reserve datas para produção, revisão, aprovação e publicação/ativação.\n6. Confira capacidade e ajuste o calendário antes de prometer prazos.\n7. Peça aprovação do plano quando previsto no acordo e arquive a versão.\n8. Transforme cada entrega em tarefa com cliente, prazo, status e próxima ação.\n\nCONCLUÍDO QUANDO\nAs iniciativas têm responsável, prazo, dependências e critério de resultado; o plano foi aprovado quando necessário.\n\nCHECKLIST\n[ ] Objetivo e indicador definidos\n[ ] Público, mensagem e canais coerentes\n[ ] Calendário compatível com o escopo e a capacidade\n[ ] Aprovações e dependências previstas\n[ ] Plano e aceite arquivados quando aplicável'},
+ {key:'production',title:'7. Produzir, revisar e aprovar',text:'OBJETIVO\nEntregar materiais corretos, revisados e rastreáveis até a aprovação.\n\nQUANDO COMEÇA\nA tarefa está planejada e os insumos necessários chegaram.\n\nPASSO A PASSO\n1. Confira objetivo, formato, canal, público, chamada para ação e referências.\n2. Produza o conteúdo ou peça conforme escopo e especificações.\n3. Salve com nome claro e número/identificação de versão.\n4. Revise texto, marca, links, dimensões, dados e direitos de uso conhecidos.\n5. Envie pelo canal combinado com prazo e instrução para consolidar feedback.\n6. Registre data, versão e status de aprovação.\n7. Avalie pedidos novos; alinhe impacto em escopo e prazo antes de executar.\n8. Faça ajustes e guarde o aceite junto ao arquivo final.\n\nCONCLUÍDO QUANDO\nO arquivo final foi revisado e a aprovação necessária está registrada.\n\nCHECKLIST\n[ ] Atende ao briefing e objetivo\n[ ] Marca, texto, links e dados revisados\n[ ] Formato correto para o canal\n[ ] Feedback consolidado e versão identificada\n[ ] Aceite guardado quando necessário'},
+ {key:'execution',title:'8. Publicar, ativar e monitorar',text:'OBJETIVO\nExecutar a versão autorizada e confirmar que está funcionando.\n\nQUANDO COMEÇA\nO material está aprovado e os acessos necessários estão disponíveis.\n\nPASSO A PASSO\n1. Confira perfil/conta, versão, público, data, destino, links e parâmetros aplicáveis.\n2. Para mídia paga, confirme orçamento e período autorizados antes de ativar.\n3. Publique, agende ou ative apenas o que foi combinado e aprovado.\n4. Registre link, referência e data/hora da execução.\n5. Verifique conteúdo visível, links funcionais e configuração esperada.\n6. Monitore conforme a frequência acordada e registre métricas e ocorrências.\n7. Se houver erro ou gasto indevido, pause/corrija dentro da autorização recebida, avise o cliente e registre a ação.\n8. Leve ao cliente decisões fora do escopo ou da autorização.\n\nCONCLUÍDO QUANDO\nA execução foi verificada, evidências e dados iniciais foram registrados e pendências têm próximo passo.\n\nCHECKLIST\n[ ] Versão aprovada correta\n[ ] Conta, público, destino e data conferidos\n[ ] Orçamento dentro da autorização quando aplicável\n[ ] Links e rastreamento conferidos\n[ ] Publicação/campanha verificada\n[ ] Evidência e ocorrências registradas'},
+ {key:'reporting',title:'9. Reportar, renovar ou encerrar',text:'OBJETIVO\nDemonstrar entregas e aprendizados, definir próximos passos ou concluir a relação com organização.\n\nQUANDO COMEÇA\nChega a data de acompanhamento ou o contrato se aproxima do fim.\n\nPASSO A PASSO — RELATÓRIO\n1. Reúna entregas, datas, indicadores e fontes dos dados.\n2. Compare com objetivo e período anterior apenas quando as bases forem comparáveis.\n3. Explique resultados, limites de interpretação e fatores conhecidos.\n4. Registre aprendizados, recomendações e decisões pendentes do cliente.\n\nPASSO A PASSO — RENOVAÇÃO\n5. Revise escopo, resultados, pendências, capacidade e novas prioridades.\n6. Apresente recomendação e mudanças de escopo/preço com clareza.\n7. Formalize aceite e atualize acordo, calendário e tarefas.\n\nPASSO A PASSO — ENCERRAMENTO\n8. Confirme data final, entregas, pagamentos e pendências.\n9. Entregue os arquivos previstos e instruções necessárias.\n10. Revise e remova acessos que não devem continuar ativos.\n11. Arquive o projeto e registre aprendizados sem guardar dados desnecessários.\n\nCONCLUÍDO QUANDO\nA renovação está formalizada ou o encerramento, as entregas e os acessos foram tratados conforme o acordo.\n\nCHECKLIST\n[ ] Dados e fontes reunidos\n[ ] Resultado e recomendações apresentados\n[ ] Renovação formalizada ou fim confirmado\n[ ] Arquivos finais entregues conforme escopo\n[ ] Acessos revistos e projeto arquivado'}
+];
+function ensureProcStages(){var old=Array.isArray(S.proc)?S.proc:[],custom=old.filter(function(p){return !p.stageKey&&((p.title||'').trim()||(p.text||'').trim())}),byKey={};old.forEach(function(p){if(p.stageKey)byKey[p.stageKey]=p});var next=PROC_STAGES.map(function(t){var p=byKey[t.key];if(p)return p;return {id:S.n++,stageKey:t.key,title:t.title,text:t.text}});var changed=old.length!==next.length+custom.length||PROC_STAGES.some(function(t){return !byKey[t.key]});S.proc=next.concat(custom);return changed}
+function norm(){S.n=S.n||10;S.clients=S.clients||[];S.admin=S.admin||{login:'gg_adm',pass:''};S.appr=S.appr||[];S.apprG=S.apprG||[];S.tags=S.tags||[];S.ins=S.ins||[];S.forms=S.forms||[];S.formReplies=S.formReplies||[];S.formRepliesDel=S.formRepliesDel||[];S.proc=S.proc||[{id:S.n++,title:'',text:''}]}norm();var procSeeded=ensureProcStages();
 var saveT,warned=false,dirty=false,pendingRemote=null,touchDragging=false,lastUpd=window.__U?Date.parse(window.__U):0,COARSE=matchMedia('(pointer:coarse)').matches;
 function mergeReplies(cb){
  if(!(S.forms&&S.forms.length)&&!(S.formReplies&&S.formReplies.length))return cb();
@@ -519,7 +549,7 @@ function save(){dirty=true;pendingRemote=null;clearTimeout(saveT);saveT=setTimeo
   dirty=false;if(r.data&&r.data[0])lastUpd=Date.parse(r.data[0].updated_at);
   if(r.error&&!warned){warned=true;alert('Não foi possível salvar no banco: '+r.error.message);setTimeout(function(){warned=false},4000)}
  })})},300)}
-if(migrar)save();
+if(migrar||procSeeded)save();
 function runRecs(){var t=iso(T0()),ch=false;S.recs.forEach(function(r){var g=0;while(r.date<=t&&g++<60){S.tasks.push({id:S.n++,title:r.title,client:r.client,date:r.date,status:'todo',channel:'',notes:'Recorrente ('+r.freq.toLowerCase()+')'});r.date=nextD(r.date,r.freq);ch=true}});if(ch)save()}
 runRecs();
 
@@ -671,9 +701,26 @@ var rzUser=false;
 var pRO=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(en){var el=en.target;if(!el._rz){el._rz=1;return}if(!rzUser)return;var p=S.proc.find(function(x){return x.id==el.dataset.pid});if(!p)return;clearTimeout(el._t);el._t=setTimeout(function(){var w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(p.w!==w||p.h!==h){p.w=w;p.h=h;save()}},250)})}):null;
 document.addEventListener('mousedown',function(e){var c=e.target.closest&&e.target.closest('#procs .pcard');if(!c)return;var r=c.getBoundingClientRect();rzUser=(e.clientX>r.right-26&&e.clientY>r.bottom-26)});
 document.addEventListener('mouseup',function(){setTimeout(function(){rzUser=false},400)});
-function renderProc(){if(pRO)pRO.disconnect();$('#procs').innerHTML=S.proc.map(function(p){return '<div class="card pbox pcard" data-pid="'+p.id+'" style="'+(p.w?'width:'+p.w+'px;':'')+(p.h?'height:'+p.h+'px;':'')+'"><input data-pt="'+p.id+'" placeholder="Título do processo" value="'+esc(p.title)+'"><textarea data-px="'+p.id+'" placeholder="Descreva o passo a passo, regras, links...">'+esc(p.text)+'</textarea><div class="pft"><button class="btn d" data-dp="'+p.id+'">Remover</button></div></div>'}).join('')||'<div class="card sub">Nenhum processo. Clique em + Novo processo.</div>';if(pRO)document.querySelectorAll('#procs .pcard').forEach(function(c){pRO.observe(c)})}
-function loadJsPDF(ok,er){if(window.jspdf)return ok();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=er;document.head.appendChild(s)}
-function printProc(P){var w=window.open('','_blank');if(!w){alert('Permita pop-ups para gerar o PDF.');return}w.document.write('<!doctype html><meta charset="utf-8"><title>Processos</title><style>body{font:14px/1.5 Arial,sans-serif;padding:30px;max-width:780px;margin:auto}h1{font-size:24px}h2{font-size:16px;margin:22px 0 6px}p{white-space:pre-wrap;margin:0}</style><h1>Processos</h1>'+P.map(function(p,i){return '<h2>'+(i+1)+'. '+esc(p.title||'Sem título')+'</h2><p>'+esc(p.text||'')+'</p>'}).join(''));w.document.close();w.focus();setTimeout(function(){w.print()},300)}
+function renderProc(){if(pRO)pRO.disconnect();var ordered=S.proc.filter(function(p){return p.stageKey}).sort(function(a,b){return PROC_STAGES.findIndex(function(x){return x.key===a.stageKey})-PROC_STAGES.findIndex(function(x){return x.key===b.stageKey})}).concat(S.proc.filter(function(p){return !p.stageKey}));$('#procs').innerHTML=ordered.map(function(p){var n=PROC_STAGES.findIndex(function(x){return x.key===p.stageKey}),isStage=n>=0;return '<article class="card pbox pcard '+(isStage?'stage-card':'custom-card')+'" data-pid="'+p.id+'">'+(isStage?'<div class="stage-mark"><span class="stage-no">'+(n+1)+'</span><span>Etapa do processo</span></div>':'<div class="stage-mark"><span class="stage-no">+</span><span>Processo adicional</span></div>')+'<label>'+(isStage?'Nome da etapa':'Nome do processo')+'<input data-pt="'+p.id+'" placeholder="Título do processo" value="'+esc(p.title)+'"></label><label class="stage-body">Passos e checklist<textarea data-px="'+p.id+'" placeholder="Descreva objetivo, passo a passo e critério de conclusão...">'+esc(p.text)+'</textarea></label>'+(isStage?'<div class="sub">Edite este roteiro para adaptar à sua operação. As alterações são salvas automaticamente.</div>':'<div class="pft"><button class="btn d" data-dp="'+p.id+'">Remover</button></div>')+'</article>'}).join('');if(pRO)document.querySelectorAll('#procs .pcard').forEach(function(c){pRO.observe(c)})}function loadJsPDF(ok,er){if(window.jspdf)return ok();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=er;document.head.appendChild(s)}
+function printProc(P){var w=window.open('','_blank');if(!w){alert('Permita pop-ups para gerar o PDF.');return}w.document.write('<!doctype html><meta charset="utf-8"><title>Processos</title><style>body{font:14px/1.5 Arial,sans-serif;padding:30px;max-width:780px;margin:auto}h1{font-size:24px}h2{font-size:16px;margin:22px 0 6px}p{white-space:pre-wrap;margin:0}/* Processos organizados por etapa */
+#procs{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));align-items:stretch}
+#procs .pcard{width:auto;min-width:0;max-width:none;min-height:0;height:auto!important;resize:none;overflow:visible;gap:10px}
+#procs .stage-card{border-top:4px solid var(--pri)}
+#procs .stage-mark{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+#procs .stage-no{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--act);color:var(--pri);font-size:14px}
+#procs .stage-card label{gap:7px}
+#procs .stage-card input{font-weight:750;font-size:16px}
+#procs .stage-card textarea{min-height:330px;line-height:1.55;white-space:pre-wrap;resize:vertical}
+#procs .custom-card textarea{min-height:180px;resize:vertical}
+.proutine{margin:0 8px 18px}
+.proutine h3{margin-bottom:6px}
+.proutine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.proutine-item{background:var(--col);border-radius:16px;padding:14px}
+.proutine-item b{display:block;margin-bottom:6px}
+.proutine-item ul{margin:0;padding-left:19px;color:var(--muted);line-height:1.55;font-size:13px}
+@media(max-width:1050px){#procs{grid-template-columns:repeat(2,minmax(240px,1fr))}}
+@media(max-width:650px){#procs,.proutine-grid{grid-template-columns:1fr}#procs .stage-card textarea{min-height:260px}}
+</style><h1>Processos</h1>'+P.map(function(p,i){return '<h2>'+(i+1)+'. '+esc(p.title||'Sem título')+'</h2><p>'+esc(p.text||'')+'</p>'}).join(''));w.document.close();w.focus();setTimeout(function(){w.print()},300)}
 function pdfProc(){var P=S.proc.filter(function(p){return (p.title||'').trim()||(p.text||'').trim()});if(!P.length){alert('Nenhum processo escrito para baixar.');return}
  loadJsPDF(function(){var d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),M=18,mw=210-2*M,y=M;
   function chk(h){if(y+h>297-M){d.addPage();y=M}}
@@ -1066,14 +1113,12 @@ function formEditorRender(){
   '<label style="margin-top:10px">Descrição (aparece no topo)<textarea id="feDesc" rows="2">'+esc(f.desc||'')+'</textarea></label>'+
   '<div class="tgl" style="margin:16px 0 8px">Perguntas</div>'+fields+
   '<button type="button" class="btn" id="fAddField" style="margin-top:2px">+ Pergunta</button>'+
-  '<div class="tgl" style="margin:18px 0 8px">Cores do formulário</div><label class="inl"><input type="checkbox" id="feOwn"'+(f.color?' checked':'')+'> Usar cores próprias neste formulário (desmarcado = cores do site)</label>'+(f.color?'<div class="pals" style="margin-top:10px">'+PALS.map(function(p){return '<button type="button" class="pal'+(f.color.a===p.a&&f.color.b===p.b?' on':'')+'" data-fpal="'+p.id+'"><i style="--a:'+p.a+';--b:'+p.b+'"></i>'+p.name.replace(' (padrão)','')+'</button>'}).join('')+'</div><div class="fg" style="margin-top:10px"><label>Cor principal<input type="color" id="feA" value="'+f.color.a+'" style="padding:2px;width:100%;height:46px"></label><label>Cor secundária (degradê)<input type="color" id="feB" value="'+f.color.b+'" style="padding:2px;width:100%;height:46px"></label></div>':'')+
   '<div class="tgl" style="margin:18px 0 8px">Ao enviar</div>'+
   '<label>Mensagem de agradecimento<textarea id="feThanks" rows="2" placeholder="Obrigado! Sua resposta foi enviada.">'+esc(f.thanks||'')+'</textarea></label>'+
   '<label style="margin-top:10px">Texto do botão<input id="feBtn" value="'+esc(f.btn||'')+'" placeholder="Enviar"></label>'+
   '<label class="inl" style="margin-top:12px"><input type="checkbox" id="feActive"'+(f.active!==false?' checked':'')+'> Aceitando respostas</label>'+
   '<div class="act"><button type="button" class="btn" id="fCancel">Fechar editor</button><div><button type="button" class="btn" id="fTest">Pré-visualizar</button><button type="button" class="btn p" id="fSave">Salvar</button></div></div><div id="fPreviewArea"></div>'}
-function pvStyle(c){if(!c)return '';var A=h2r(c.a),B=h2r(c.b),l=function(x){return (x[0]*299+x[1]*587+x[2]*114)/1000};return '--pri:'+c.a+';--grad:linear-gradient(135deg,'+c.a+','+c.b+');--onpri:'+(((l(A)+l(B))/2)>158?'#1f1235':'#fff')+';'}
-function formPreview(){var f=editingForm;if(!f)return;$('#fPreviewArea').innerHTML='<div class="pfprev" style="'+pvStyle(f.color)+'"><div class="tgl">Pré-visualização — nada é enviado</div>'+formHtml(f)+'</div>'}
+function formPreview(){var f=editingForm;if(!f)return;$('#fPreviewArea').innerHTML='<div class="pfprev"><div class="tgl">Pré-visualização — nada é enviado</div>'+formHtml(f)+'</div>'}
 function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;v=v.replace(/"/g,'""');return /[;"\n\r]/.test(v)?'"'+v+'"':v}
 function exportCsv(){
  var rs=(S.formReplies||[]).filter(function(r){return frSel==='all'||r.formId===frSel});
@@ -1097,7 +1142,6 @@ $('#v-formularios').addEventListener('click',function(e){
  if(!editingForm)return;
  if(d.fqdel!==undefined){fSync();editingForm.fields.splice(+d.fqdel,1);formEditorRender();return}
  if(d.fup!==undefined||d.fdn!==undefined){fSync();var i=+(d.fup!==undefined?d.fup:d.fdn),j=d.fup!==undefined?i-1:i+1,F=editingForm.fields;if(j<0||j>=F.length)return;var t=F[i];F[i]=F[j];F[j]=t;formEditorRender();return}
- if(d.fpal){fSync();var pl=PALS.find(function(x){return x.id===d.fpal});editingForm.color={a:pl.a,b:pl.b};formEditorRender();formPreview();return}
  if(d.fdup!==undefined){fSync();var q=JSON.parse(JSON.stringify(editingForm.fields[+d.fdup]));editingForm.fields.splice(+d.fdup+1,0,q);formEditorRender();return}
  if(b.id==='fAddField'){fSync();editingForm.fields.push({label:'',type:'text',required:false,options:[]});formEditorRender();var inp=$('#formEditor [data-fq="'+(editingForm.fields.length-1)+'"]');if(inp)inp.focus();return}
  if(b.id==='fTest'){fSync();formPreview();return}
@@ -1108,16 +1152,14 @@ $('#v-formularios').addEventListener('click',function(e){
   save();formsRender();formEditorRender();toast('Formulário salvo — o link está pronto.');return}
  if(b.id==='fCancel'){editingForm=null;formEditorRender();return}});
 $('#v-formularios').addEventListener('input',function(e){var t=e.target,f=editingForm;if(!f||!t.dataset)return;
- if(t.id==='feA'||t.id==='feB'){f.color={a:$('#feA').value,b:$('#feB').value};var pv=$('#fPreviewArea .pfprev');if(pv)pv.style.cssText=pvStyle(f.color);document.querySelectorAll('#formEditor .pal').forEach(function(x){x.classList.remove('on')})}
- else if(t.dataset.fq!==undefined)f.fields[+t.dataset.fq].label=t.value;
+ if(t.dataset.fq!==undefined)f.fields[+t.dataset.fq].label=t.value;
  else if(t.dataset.fo!==undefined)f.fields[+t.dataset.fo].options=t.value.split('\n').map(function(x){return x.trim()}).filter(Boolean)});
 $('#v-formularios').addEventListener('change',function(e){var t=e.target,f=editingForm;
  if(t.id==='frSel'){frSel=t.value;formsRender();return}
  if(!f||!t.dataset)return;
  if(t.dataset.ft!==undefined){fSync();var q=f.fields[+t.dataset.ft];q.type=t.value;q.options=q.options||[];formEditorRender();return}
  if(t.dataset.fr!==undefined){f.fields[+t.dataset.fr].required=t.checked;return}
- if(t.id==='feActive'){f.active=t.checked}
- if(t.id==='feOwn'){fSync();var st=S.theme&&S.theme.a?S.theme:PALS[0];f.color=t.checked?{a:st.a,b:st.b||st.a}:null;if(!t.checked)delete f.color;formEditorRender();formPreview()}});
+ if(t.id==='feActive'){f.active=t.checked}});
 $('#v-formularios').addEventListener('submit',function(e){if(e.target.closest('#fPreviewArea')){e.preventDefault();toast('Pré-visualização: nada foi enviado.')}});
 formsRender();
 
