@@ -279,6 +279,34 @@ body.fm #app,body.fm .tabs,body.fm .modal{display:none!important}
 .proutine-item ul{margin:0;padding-left:19px;color:var(--muted);line-height:1.55;font-size:13px}
 @media(max-width:1050px){#procs{grid-template-columns:repeat(2,minmax(240px,1fr))}}
 @media(max-width:650px){#procs,.proutine-grid{grid-template-columns:1fr}#procs .stage-card textarea{min-height:260px}}
+/* ===== Ciclo do cliente e Operacional ===== */
+.crb{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 14px;margin:0 0 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.crc{flex:0 0 250px;background:var(--col);border-radius:24px;padding:12px;min-height:200px;scroll-snap-align:start}
+.crc .ch{font-size:14px;padding:0 4px 10px;align-items:center}
+.crn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--act);color:var(--pri);font-size:11px;font-weight:800;margin-right:7px;flex:none}
+.crl{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 10px var(--sh);cursor:pointer}
+.crl:hover{outline:2px solid var(--act)}.crl b{display:block;word-break:break-word}.crl .sub{font-size:12px;margin-top:2px}
+.crl .mv{justify-content:space-between;align-items:center}
+.pill.prospect{background:#fef3c7;color:#92400e}.pill.nao{background:#fee2e2;color:#991b1b}.pill.pago{background:#dcfce7;color:#166534}
+.btn.wa,a.btn.wa{background:#25d366!important;border-color:#25d366!important;color:#fff!important}
+a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.vchip{border:1px dashed var(--pri);background:none;color:var(--pri);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.vchip:hover{background:var(--act)}
+.crq{display:flex;gap:8px;align-items:center;margin-bottom:8px}.crq input{flex:1;min-width:0}
+.qa{margin-bottom:12px}.qa b{display:block;font-size:13px;margin-bottom:4px}.qa textarea{min-height:60px}
+.crg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .cw{font-size:11px;font-weight:800;color:var(--muted);text-align:center;padding:4px 0}
+.cal .cd{background:var(--col);border-radius:10px;min-height:80px;padding:5px;font-size:11px;overflow:hidden;position:relative}
+.cal .cd.out{opacity:.4}.cal .cd.td{outline:2px solid var(--pri)}
+.cal .ci{display:block;background:var(--card);border-radius:6px;padding:2px 5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--pri)}
+.cal .ci.concluido{opacity:.55;text-decoration:line-through}.cal .ci.producao{border-left-color:#f59e0b}.cal .ci.aprovacao{border-left-color:#0ea5e9}
+.prow{display:grid;grid-template-columns:100px minmax(0,1fr) 110px 150px auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prow:last-child{border:0}
+.rk{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.rk:last-child{border:0}
+.rk .inl{color:var(--text);font-size:15px;font-weight:600}.rk.ok .rt{text-decoration:line-through;color:var(--muted)}
+#mLead .mb{width:min(840px,100%)}
+@media(max-width:900px){.crg{grid-template-columns:1fr}}
+@media(max-width:700px){.crc{flex-basis:80vw}.prow{grid-template-columns:1fr 1fr}.prow .pt{grid-column:1/-1;order:-1}.cal .cd{min-height:46px}.cal .ci{display:none}.cal .cd[data-n]::after{content:attr(data-n);position:absolute;right:5px;bottom:4px;background:var(--pri);color:#fff;border-radius:99px;padding:0 6px;font-weight:800}.rk{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -302,6 +330,18 @@ body.fm #app,body.fm .tabs,body.fm .modal{display:none!important}
  <div class="top"><div><h1>Clientes</h1><div class="sub">Gerencie o acesso (login e senha) e cadastre novos clientes.</div></div><button class="btn p" id="newCli">+ Novo cliente</button></div>
  <div class="card" id="clist"></div>
  <div class="card pbox" style="margin-top:14px;max-width:520px"><h3>Senha do administrador</h3><div class="sub" style="margin-bottom:10px">Login: <b id="admLg"></b></div><form id="admPwF" autocomplete="off"><input id="cPw" type="password" placeholder="Nova senha" autocomplete="new-password" required><input id="cPw2" type="password" placeholder="Repita a nova senha" autocomplete="new-password" required><button class="btn p">Salvar senha</button> <span class="sub" id="cPm"></span></form></div>
+</section>
+<section class="sec" id="v-ciclo">
+ <div class="top"><div><h1>Ciclo do cliente</h1><div class="sub">Da prospecção ao operacional. As respostas dos formulários entram aqui como leads.</div></div><button class="btn p" type="button" data-knew>+ Novo lead</button></div>
+ <div class="grid" id="crStats"></div>
+ <div class="tools"><label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="crQ" placeholder="Buscar leads"></label><div class="seg" id="crSeg"></div><span class="dc" id="crCnt"></span></div>
+ <div class="crb" id="crBoard"></div>
+ <div class="card" id="crSet" style="margin-top:10px"></div>
+</section>
+<section class="sec" id="v-operacional">
+ <div class="top"><div><h1>Operacional</h1><div class="sub">Cada cliente com informações, rotina e planejamento.</div></div><form id="opAddF" class="fb" style="margin:0" autocomplete="off"><input id="opAddN" list="cl" placeholder="Nome do cliente" required style="min-width:180px"><button class="btn p">+ Cliente</button></form></div>
+ <div class="seg" id="opSeg" style="display:none;margin:0 8px 16px"></div>
+ <div id="opBox"></div>
 </section>
 <section class="sec" id="v-tagsdem">
  <div class="top"><div><h1>Demandas com tags</h1><div class="sub">Só aparecem as demandas que têm pelo menos uma tag.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-v="dashboard">← Visão geral</button><button class="btn p" data-new>+ Nova demanda</button></div></div>
@@ -366,6 +406,7 @@ body.fm #app,body.fm .tabs,body.fm .modal{display:none!important}
 <datalist id="cl"></datalist>
 <div class="act"><button type="button" class="btn d" id="del">Excluir</button><div><button type="button" class="btn" data-close>Cancelar</button><button class="btn p">Salvar</button></div></div></form></div></div>
 
+<div class="modal" id="mLead"><div class="mb" id="mLeadB"></div></div>
 <div class="modal" id="agModal"><div class="mb" style="width:min(1040px,100%)"><div id="agDetail"></div></div></div>
 <div class="modal" id="m2"><div class="mb"><h2>Nova recorrência</h2>
 <form id="f2"><div class="fg">
@@ -513,7 +554,7 @@ var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':
 function nextD(s,f){if(f==='Diária')return add(s,1);if(f==='Semanal')return add(s,7);var d=P(s);d.setMonth(d.getMonth()+1);return iso(d)}
 var ST=[['todo','A fazer'],['doing','Em andamento'],['done','Finalizado']];var hideTD=false;try{hideTD=localStorage.getItem('demandas-hide-td')==='1'}catch(x){}
 var df='Todos',dq='',tf=[];
-var VIEWS=[['dashboard','Visão geral'],['clientes','Clientes'],['recorrentes','Recorrentes'],['vencimentos','Vencimentos'],['insights','Insights'],['processos','Processos'],['aprovacao','Post avulso'],['aprovacao-geral','Aprovação geral'],['formularios','Formulários']];
+var VIEWS=[['dashboard','Visão geral'],['clientes','Clientes'],['ciclo','Ciclo do cliente'],['operacional','Operacional'],['recorrentes','Recorrentes'],['vencimentos','Vencimentos'],['insights','Insights'],['processos','Processos'],['aprovacao','Post avulso'],['aprovacao-geral','Aprovação geral'],['formularios','Formulários']];
 var S;
 function seed(){var t=iso(T0());return {n:10,tasks:[
 {id:1,title:'Criar calendário de conteúdo',client:'Signet',date:add(t,1),status:'todo',channel:'Instagram',notes:''},
@@ -550,7 +591,7 @@ var PROC_STAGES=[
 var PROC_V=3;
 function ensureProcStages(){var old=Array.isArray(S.proc)?S.proc:[],custom=old.filter(function(p){return !p.stageKey&&((p.title||'').trim()||(p.text||'').trim())}),byKey={};old.forEach(function(p){if(p.stageKey)byKey[p.stageKey]=p});var force=(S.procV||0)!==PROC_V;var next=PROC_STAGES.map(function(t){var p=byKey[t.key];if(p&&!force)return p;return {id:p?p.id:S.n++,stageKey:t.key,title:t.title,text:t.text}});var changed=force||old.length!==next.length+custom.length||PROC_STAGES.some(function(t){return !byKey[t.key]});S.proc=next.concat(custom);S.procV=PROC_V;return changed}
 
-function norm(){S.n=S.n||10;S.clients=S.clients||[];S.admin=S.admin||{login:'gg_adm',pass:''};S.appr=S.appr||[];S.apprG=S.apprG||[];S.tags=S.tags||[];S.ins=S.ins||[];S.forms=S.forms||[];S.formReplies=S.formReplies||[];S.formRepliesDel=S.formRepliesDel||[];S.proc=S.proc||[{id:S.n++,title:'',text:''}]}norm();var procSeeded=ensureProcStages();
+function norm(){S.n=S.n||10;S.clients=S.clients||[];S.admin=S.admin||{login:'gg_adm',pass:''};S.appr=S.appr||[];S.apprG=S.apprG||[];S.tags=S.tags||[];S.ins=S.ins||[];S.forms=S.forms||[];S.formReplies=S.formReplies||[];S.formRepliesDel=S.formRepliesDel||[];S.proc=S.proc||[{id:S.n++,title:'',text:''}];crmNorm()}norm();var procSeeded=ensureProcStages();
 var saveT,warned=false,dirty=false,pendingRemote=null,touchDragging=false,lastUpd=window.__U?Date.parse(window.__U):0,COARSE=matchMedia('(pointer:coarse)').matches;
 function mergeReplies(cb){
  if(!(S.forms&&S.forms.length)&&!(S.formReplies&&S.formReplies.length))return cb();
@@ -606,10 +647,10 @@ function render(){
  $('#recs').innerHTML=S.recs.map(function(r){return '<div class="row"><div><strong>'+esc(r.title)+'</strong><div class="sub">'+esc(r.client)+' · '+esc(r.freq)+' · próxima: '+fmt(r.date)+'</div></div><button class="btn d" data-delrec="'+r.id+'">Remover</button></div>'}).join('')||'<div class="sub">Nenhuma recorrência cadastrada.</div>';
  var gs=[['Atrasadas',function(d){return d<0}],['Hoje',function(d){return d===0}],['Próximos 2 dias',function(d){return d>=1&&d<=2}],['Mais tarde',function(d){return d>2}]];
  $('#due').innerHTML=gs.map(function(g){var l=open.filter(function(t){return g[1](diff(t.date))}).sort(byDate);return l.length?'<div class="card" style="margin-bottom:14px"><h3>'+g[0]+' ('+l.length+')</h3>'+l.map(function(t){return '<div class="row task-open" data-id="'+t.id+'" style="cursor:pointer"><div><strong>'+esc(t.title)+'</strong><div class="sub">'+esc(t.client)+'</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span class="'+dueLbl(t)[1]+'">'+fmt(t.date)+'</span><span class="dd" style="margin:0"><button data-d="1">+1 dia</button><button data-d="3">+3 dias</button></span></div></div>'}).join('')+'</div>':''}).join('')||'<div class="card">Nenhum vencimento pendente.</div>';
- renderProc();renderTagAdmin();renderIns();updBadge();if(!(document.activeElement&&$('#appr').contains(document.activeElement)))renderAppr();var ae2=document.activeElement;if(!(ae2&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae2.tagName)&&$('#agpr').contains(ae2)))agRender();formsRender();applyThemeS();
+ renderProc();renderTagAdmin();renderIns();updBadge();if(!(document.activeElement&&$('#appr').contains(document.activeElement)))renderAppr();var ae2=document.activeElement;if(!(ae2&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae2.tagName)&&$('#agpr').contains(ae2)))agRender();formsRender();applyThemeS();crmRender();
 }
 function view(v){var nm=v==='tagsdem'?['','Visão geral · Demandas com tags']:VIEWS.find(function(x){return x[0]===v});$('#bc').textContent=nm?nm[1]:'';document.querySelectorAll('.sec').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});document.querySelectorAll('.nav').forEach(function(x){x.classList.toggle('on',x.dataset.v===(v==='tagsdem'?'dashboard':v))});try{window.scrollTo(0,0)}catch(e){}}
-var IC={dashboard:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-4-5.5"/>',recorrentes:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',vencimentos:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',insights:'<path d="M5 20V10M12 20V4M19 20v-7"/>',processos:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',aprovacao:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','aprovacao-geral':'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>' ,formularios:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'};
+var IC={dashboard:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-4-5.5"/>',recorrentes:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',vencimentos:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',insights:'<path d="M5 20V10M12 20V4M19 20v-7"/>',processos:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',aprovacao:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','aprovacao-geral':'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>' ,ciclo:'<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',operacional:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',formularios:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'};
 var nh=VIEWS.map(function(v){return '<button class="nav'+(v[0]==='dashboard'?' on':'')+'" data-v="'+v[0]+'"><svg class="i" viewBox="0 0 24 24">'+IC[v[0]]+'</svg><span class="tx">'+v[1]+'</span></button>'}).join('');
 $('#navS').innerHTML=nh;$('#navT').innerHTML=nh;
 document.addEventListener('click',function(e){var b=e.target.closest('button,.task,.task-open');if(!b)return;
@@ -808,7 +849,7 @@ $('#cpLink').href=location.href.split('#')[0]+'#cliente';
 if(CP){document.body.classList.add('cp');document.title='Área do cliente'}
 
 /* ===== Sincronização em tempo real entre aparelhos ===== */
-function isEditing(){return touchDragging||dragId||document.querySelector('.modal.show')||(document.activeElement&&($('#procs').contains(document.activeElement)||$('#tbox').contains(document.activeElement)||$('#insList').contains(document.activeElement)||$('#tgList2').contains(document.activeElement)))}
+function isEditing(){return touchDragging||dragId||document.querySelector('.modal.show')||(document.activeElement&&($('#procs').contains(document.activeElement)||$('#tbox').contains(document.activeElement)||$('#insList').contains(document.activeElement)||$('#tgList2').contains(document.activeElement)))||crTyping($('#v-ciclo'))||crTyping($('#v-operacional'))}
 function applyRemote(row){
  if(!row||!row.data||!row.data.tasks)return;
  if(dirty)return;
@@ -1157,6 +1198,214 @@ $('#v-formularios').addEventListener('change',function(e){var t=e.target,f=editi
  if(t.id==='feActive'){f.active=t.checked}});
 $('#v-formularios').addEventListener('submit',function(e){if(e.target.closest('#fPreviewArea')){e.preventDefault();toast('Pré-visualização: nada foi enviado.')}});
 formsRender();
+
+/* ===== Ciclo do cliente (prospecção → operacional) e Operacional =====
+   Dados novos em S.crm (opcional; versões antigas do app só ignoram e preservam a chave):
+   leads, tpls (mensagens prontas), vars (variáveis livres), kq/oq (perguntas de kickoff/onboard),
+   ops (clientes do Operacional), hidden (respostas de formulário removidas do ciclo). */
+function crmNorm(){var c=S.crm=(S.crm&&typeof S.crm==='object'&&!Array.isArray(S.crm))?S.crm:{};
+ if(!Array.isArray(c.leads))c.leads=[];
+ if(!Array.isArray(c.tpls))c.tpls=[{id:'t1',name:'Primeiro contato',text:'Oi {primeiro_nome}, tudo bem? Recebi seu formulário e queria entender melhor o que você precisa. Podemos conversar rapidinho por aqui?'},{id:'t2',name:'Envio de proposta',text:'Oi {primeiro_nome}! Preparei a proposta para {empresa}. Posso te enviar por aqui?'}];
+ if(!Array.isArray(c.vars))c.vars=[];
+ if(!Array.isArray(c.kq))c.kq=[{id:'kq1',q:'Qual é o objetivo principal do projeto?'},{id:'kq2',q:'Como vamos medir se o trabalho está dando certo?'},{id:'kq3',q:'Quem aprova as entregas e qual é o canal oficial?'},{id:'kq4',q:'Quais são as datas importantes dos próximos 30 dias?'}];
+ if(!Array.isArray(c.oq))c.oq=[{id:'oq1',q:'Logo, guia de marca e fotos recebidos?'},{id:'oq2',q:'Acessos às redes e ferramentas'},{id:'oq3',q:'Público-alvo e cidades atendidas'},{id:'oq4',q:'Concorrentes e referências'},{id:'oq5',q:'Tom de voz da marca'}];
+ if(!Array.isArray(c.ops))c.ops=[];
+ if(!Array.isArray(c.hidden))c.hidden=[]}
+var CR_ST=[['prospeccao','Prospecção'],['formulario','Formulário'],['contato','Contato'],['fechamento','Fechamento'],['pagamento','Pagamento'],['kickoff','Kickoff'],['onboard','Onboard'],['planejamento','Planejamento'],['operacional','Operacional']];
+var CR_SS=[['prospect','Prospect'],['nao','Não fechou'],['pago','Pago']];
+var CR_FQ=[['Diária','Todo dia','hoje'],['Semanal','Toda semana','nesta semana'],['Mensal','Todo mês','neste mês']];
+var CR_PT=['Post','Stories','Reels','Vídeo','Anúncio','Reunião','Entrega','Outro'];
+var CR_PS=[['planejado','Planejado'],['producao','Em produção'],['aprovacao','Em aprovação'],['concluido','Concluído']];
+var crF='all',crQ='',crSet='tpl',crOpen=null,crTab='wa',crTpl='',crMsg=null,crOpSel=null,crOpTab='cliente',crEdit=false,crCal=iso(T0()).slice(0,7);
+function crId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function crSlug(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')}
+function crStIdx(s){var i=CR_ST.findIndex(function(x){return x[0]===s});return i<0?0:i}
+function crTyping(root){var a=document.activeElement;if(!a||!root||!root.contains(a))return false;return a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|tel|search|email|number|)$/.test(a.getAttribute('type')||''))}
+function crFind(ans,re){var a=ans.find(function(x){return re.test(x.label||'')&&String(x.value||'').trim()});return a?String(a.value).trim():''}
+function crPhoneOf(ans){var v=crFind(ans,/whats|telefone|celular|fone|phone|zap/i);if(!v){var a=ans.find(function(x){var s=String(x.value||'');return /^[\d\s()+.\-]+$/.test(s)&&s.replace(/\D/g,'').length>=10});v=a?String(a.value):''}return v}
+function crDig(p){var d=String(p||'').replace(/\D/g,'').replace(/^0+/,'');if(!d)return '';if(!(d.indexOf('55')===0&&d.length>=12))d='55'+d;return d.length>=12&&d.length<=13?d:''}
+function crWa(p){var d=crDig(p);return d?'https://wa.me/'+d:''}
+function crFromReply(r){var ans=(r.answers||[]).map(function(a){return {label:a.label,value:a.value}});
+ return {id:'L'+r.id,replyId:r.id,formId:r.formId,formTitle:r.formTitle||'Formulário',date:r.date||new Date().toISOString(),name:crFind(ans,/^\s*(seu\s+)?nome(\s+completo)?\s*[:?*]?\s*$/i)||r.name||'Sem nome',company:crFind(ans,/empresa|neg[oó]cio|marca|loja/i),phone:crPhoneOf(ans),answers:ans,status:'prospect',stage:'formulario',vars:{},kick:{},onb:{},notes:''}}
+function crLeads(){var c=S.crm,have={},hid={};c.leads.forEach(function(l){if(l.replyId)have[l.replyId]=1});c.hidden.forEach(function(i){hid[i]=1});
+ return c.leads.concat((S.formReplies||[]).filter(function(r){return r&&r.id&&!have[r.id]&&!hid[r.id]}).map(function(r){var l=crFromReply(r);l.virtual=true;return l}))}
+function crLead(id){return crLeads().find(function(l){return l.id===id})}
+function crMat(id){var l=S.crm.leads.find(function(x){return x.id===id});if(l)return l;var r=(S.formReplies||[]).find(function(x){return 'L'+x.id===id});if(!r)return null;l=crFromReply(r);S.crm.leads.push(l);return l}
+function crVars(l){var m={};(S.crm.vars||[]).forEach(function(v){var k=crSlug(v.key);if(k)m[k]=v.val||''});
+ (l.answers||[]).forEach(function(a){var k=crSlug(a.label);if(k&&String(a.value||'').trim())m[k]=String(a.value)});
+ m.nome=l.name||'';m.primeiro_nome=(l.name||'').trim().split(/\s+/)[0]||'';if(l.company)m.empresa=l.company;if(l.phone)m.telefone=l.phone;
+ Object.keys(l.vars||{}).forEach(function(k){if(String(l.vars[k]).trim()!=='')m[k]=l.vars[k]});return m}
+function crFill(t,m){return String(t||'').replace(/\{([^{}\n]+)\}/g,function(all,k){var s=crSlug(k);return Object.prototype.hasOwnProperty.call(m,s)&&String(m[s])!==''?m[s]:all})}
+function crVarList(){var s={nome:1,primeiro_nome:1,empresa:1,telefone:1};(S.forms||[]).forEach(function(f){(f.fields||[]).forEach(function(q){var k=crSlug(q.label);if(k)s[k]=1})});(S.crm.vars||[]).forEach(function(v){var k=crSlug(v.key);if(k)s[k]=1});return Object.keys(s)}
+function crPer(f){var d=T0();if(f==='Diária')return iso(d);if(f==='Semanal'){d.setDate(d.getDate()-((d.getDay()+6)%7));return 'W'+iso(d)}return iso(d).slice(0,7)}
+function crOpSrc(o){return (o.leadId&&S.crm.leads.find(function(x){return x.id===o.leadId}))||o}
+
+function crmRender(force){var a=$('#v-ciclo'),b=$('#v-operacional');if(force||!crTyping(a))crCicloRender();if(force||!crTyping(b))crOpRender()}
+function crCicloRender(){var L=crLeads(),cnt=function(s){return L.filter(function(l){return l.status===s}).length};
+ $('#crStats').innerHTML=[['Leads',L.length],['Prospect',cnt('prospect')],['Não fechou',cnt('nao')],['Pago',cnt('pago')]].map(function(x){return '<div class="card"><div class="sub">'+x[0]+'</div><div class="met">'+x[1]+'</div></div>'}).join('');
+ $('#crSeg').innerHTML=[['all','Todos']].concat(CR_SS).map(function(s){return '<button type="button" data-kf="'+s[0]+'" class="'+(crF===s[0]?'on':'')+'">'+s[1]+'</button>'}).join('');
+ crBoardRender();crSetRender()}
+function crBoardRender(){var q=crQ,vis=crLeads().filter(function(l){return (crF==='all'||l.status===crF)&&(!q||[l.name,l.company,l.phone,l.formTitle].join(' ').toLowerCase().indexOf(q)>=0)});
+ $('#crBoard').innerHTML=CR_ST.map(function(s,i){var l=vis.filter(function(x){return crStIdx(x.stage)===i}).sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))});
+  return '<div class="crc"><div class="ch"><span style="display:flex;align-items:center"><span class="crn">'+(i+1)+'</span>'+s[1]+'</span><span class="cnt">'+l.length+'</span></div>'+l.map(function(x){return crCard(x,i)}).join('')+(i===0?'<button type="button" class="add" data-knew><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo lead</button>':'')+'</div>'}).join('');
+ $('#crCnt').textContent=vis.length+' lead(s)'}
+function crCard(l,i){var st=CR_SS.find(function(s){return s[0]===l.status})||CR_SS[0],id=esc(l.id),w=crWa(l.phone);
+ return '<div class="crl" data-kopen="'+id+'" role="button" tabindex="0"><b>'+esc(l.name||'Sem nome')+'</b><div class="sub">'+esc(l.company||(l.replyId?l.formTitle:'Lead manual'))+'</div><div class="tm"><span class="pill '+esc(l.status)+'">'+st[1]+'</span><span>'+(l.date?new Date(l.date).toLocaleDateString('pt-BR'):'')+'</span></div>'+
+  '<div class="mv">'+(i>0?'<button type="button" data-kmv="-1" data-kl="'+id+'" title="Etapa anterior">‹</button>':'<span></span>')+(w?'<button type="button" data-kwa="'+id+'" title="Escolher mensagem e chamar no WhatsApp" style="color:#16a34a;font-weight:700">WhatsApp</button>':'')+(i<CR_ST.length-1?'<button type="button" data-kmv="1" data-kl="'+id+'" title="Próxima etapa">›</button>':'<span></span>')+'</div></div>'}
+function crSetRender(){var tabs=[['tpl','Mensagens prontas'],['var','Variáveis'],['kq','Perguntas de kickoff'],['oq','Perguntas de onboard']],h='<div class="seg" style="display:inline-flex;margin-bottom:14px">'+tabs.map(function(t){return '<button type="button" data-kset="'+t[0]+'" class="'+(crSet===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ if(crSet==='tpl'){var ch=crVarList();h+='<div class="sub" style="margin-bottom:12px">Escreva a mensagem e use variáveis entre chaves, como {nome}. Clique numa variável para inserir onde está o cursor. As variáveis vêm dos campos dos formulários e das variáveis livres.</div>'+
+  (S.crm.tpls.map(function(t){var id=esc(t.id);return '<div class="fld"><div class="fldh"><input data-ktn="'+id+'" value="'+esc(t.name||'')+'" placeholder="Nome da mensagem"><button type="button" class="btn d" data-ktdel="'+id+'">Apagar</button></div><textarea data-ktt="'+id+'" rows="4" style="margin-top:8px" placeholder="Oi {nome}, tudo bem?">'+esc(t.text||'')+'</textarea><div class="tfb" style="margin-top:8px">'+ch.map(function(k){return '<button type="button" class="vchip" data-kchip="'+esc(k)+'" data-kfor="'+id+'">{'+esc(k)+'}</button>'}).join('')+'</div></div>'}).join('')||'<p class="sub">Nenhuma mensagem pronta.</p>')+'<button type="button" class="btn" data-ktadd>+ Mensagem</button>'}
+ else if(crSet==='var'){h+='<div class="sub" style="margin-bottom:12px">Variáveis livres que você cria (ex.: servico, valor, link_proposta). O valor padrão vale para todos os leads; dentro de cada lead dá para trocar.</div>'+
+  (S.crm.vars.map(function(v,i){return '<div class="crq"><input data-kvk="'+i+'" value="'+esc(v.key||'')+'" placeholder="nome_da_variavel" style="max-width:220px"><input data-kvv="'+i+'" value="'+esc(v.val||'')+'" placeholder="Valor padrão (opcional)"><span class="sub" style="min-width:90px">{'+esc(crSlug(v.key)||'…')+'}</span><button type="button" class="btn d" data-kvdel="'+i+'">Apagar</button></div>'}).join('')||'<p class="sub">Nenhuma variável livre.</p>')+'<button type="button" class="btn" data-kvadd>+ Variável</button>'}
+ else{var k=crSet,L=S.crm[k];h+='<div class="sub" style="margin-bottom:12px">Lista única para todos os clientes. As respostas ficam em cada lead, na aba '+(k==='kq'?'Kickoff':'Onboard')+'.</div>'+
+  (L.map(function(q,i){var id=esc(q.id);return '<div class="crq"><span class="fno">'+(i+1)+'</span><input data-kqt="'+k+'|'+id+'" value="'+esc(q.q||'')+'" placeholder="Digite a pergunta"><span class="qb"><button type="button" data-kqmv="'+k+'|'+id+'|-1"'+(i===0?' disabled':'')+'>↑</button><button type="button" data-kqmv="'+k+'|'+id+'|1"'+(i===L.length-1?' disabled':'')+'>↓</button><button type="button" data-kqdel="'+k+'|'+id+'" style="color:#dc2626">Remover</button></span></div>'}).join('')||'<p class="sub">Nenhuma pergunta.</p>')+'<button type="button" class="btn" data-kqadd="'+k+'">+ Pergunta</button>'}
+ $('#crSet').innerHTML=h}
+
+/* Modal do lead */
+function crOpenLead(id,tab){crOpen=id;if(tab)crTab=tab;crMsg=null;crLeadRender();$('#mLead').classList.add('show')}
+function crClose(){$('#mLead').classList.remove('show');crOpen=null;crmRender(true)}
+function crLeadRender(){var l=crLead(crOpen);if(!l){$('#mLead').classList.remove('show');return}
+ var tabs=[['wa','WhatsApp'],['resp','Respostas'],['kick','Kickoff'],['onb','Onboard'],['notas','Notas']];
+ var h='<div class="act" style="margin:0 0 14px;align-items:flex-start"><span style="min-width:0"><h2 style="margin:0">'+esc(l.name||'Sem nome')+'</h2><span class="sub">'+(l.replyId?'Formulário: '+esc(l.formTitle)+' · '+new Date(l.date).toLocaleString('pt-BR'):'Lead manual')+'</span></span><button type="button" class="btn" data-kclose>Fechar</button></div>'+
+  '<div class="fg"><label>Nome<input data-kfld="name" value="'+esc(l.name||'')+'"></label><label>Telefone / WhatsApp<input data-kfld="phone" type="tel" value="'+esc(l.phone||'')+'" placeholder="(11) 99999-9999"></label><label>Empresa<input data-kfld="company" value="'+esc(l.company||'')+'"></label><label>Etapa<select data-kstage>'+CR_ST.map(function(s){return '<option value="'+s[0]+'"'+(crStIdx(l.stage)===crStIdx(s[0])?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select></label></div>'+
+  '<div class="tgl" style="margin-top:14px">Status</div><div class="seg" style="display:inline-flex">'+CR_SS.map(function(s){return '<button type="button" data-kst="'+s[0]+'" class="'+(l.status===s[0]?'on':'')+'">'+s[1]+'</button>'}).join('')+'</div>'+
+  '<div class="seg" style="margin-top:16px">'+tabs.map(function(t){return '<button type="button" data-ktab="'+t[0]+'" class="'+(crTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div style="margin-top:14px">'+crTabHtml(l)+'</div>'+
+  '<div class="act"><button type="button" class="btn d" data-kdel>Remover do ciclo</button><button type="button" class="btn" data-kclose>Fechar</button></div>';
+ $('#mLeadB').innerHTML=h;if(crTab==='wa')crPrev()}
+function crQA(l,key,list){var m=l[key]||{},att=key==='kick'?'data-kka':'data-koa';
+ return list.length?list.map(function(q){return '<label class="qa" style="color:var(--text)"><b>'+esc(q.q)+'</b><textarea '+att+'="'+esc(q.id)+'" rows="2">'+esc(m[q.id]||'')+'</textarea></label>'}).join(''):'<p class="sub">Nenhuma pergunta cadastrada.</p>'}
+function crTabHtml(l){
+ if(crTab==='resp')return (l.answers||[]).length?'<div class="note">'+l.answers.map(function(a){return '<b>'+esc(a.label)+':</b> '+esc(a.value||'—')}).join('\n')+'</div>':'<p class="sub">Lead manual: sem respostas de formulário.</p>';
+ if(crTab==='notas')return '<label>Anotações do lead<textarea data-kfld="notes" rows="6">'+esc(l.notes||'')+'</textarea></label>';
+ if(crTab==='kick')return crQA(l,'kick',S.crm.kq)+'<button type="button" class="btn" data-keditq="kq">Editar perguntas de kickoff</button>';
+ if(crTab==='onb'){var op=S.crm.ops.find(function(o){return o.leadId===l.id}),has=S.clients.some(function(c){return c.name.toLowerCase()===String(l.name||'').trim().toLowerCase()});
+  return crQA(l,'onb',S.crm.oq)+'<button type="button" class="btn" data-keditq="oq">Editar perguntas de onboard</button><div class="shl" style="margin-top:16px">'+(op?'<b>Este cliente já está no Operacional.</b><div style="margin-top:10px"><button type="button" class="btn p" data-kgoop="'+esc(op.id)+'">Abrir no Operacional →</button></div>':
+   '<b>Onboard concluído?</b><div class="sub" style="margin:4px 0 10px">Leva o cliente para a aba Operacional com as respostas do kickoff e do onboard.</div>'+(has?'<div class="sub" style="margin-bottom:10px">Já existe um cliente com este nome na aba Clientes: ele será vinculado.</div>':'<label class="inl" style="margin-bottom:10px"><input type="checkbox" id="crAddCli" checked> Cadastrar também na aba Clientes (para criar demandas)</label>')+'<button type="button" class="btn p" data-ktoop>Ir para Operacional →</button>')+'</div>'}
+ var T=S.crm.tpls;if(!T.some(function(t){return t.id===crTpl}))crTpl=T[0]?T[0].id:'';
+ var miss=(S.crm.vars||[]).filter(function(v){return crSlug(v.key)});
+ return '<label>Mensagem pronta<select data-ktpl>'+(T.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===crTpl?' selected':'')+'>'+esc(t.name||'Sem nome')+'</option>'}).join('')||'<option value="">Nenhuma mensagem pronta</option>')+'</select></label>'+
+  (miss.length?'<div class="tgl" style="margin-top:12px">Variáveis livres deste lead</div><div class="fg">'+miss.map(function(v){var k=crSlug(v.key);return '<label>{'+esc(k)+'}<input data-kvar="'+esc(k)+'" value="'+esc((l.vars&&l.vars[k])||'')+'" placeholder="'+esc(v.val||'Valor para este lead')+'"></label>'}).join('')+'</div>':'')+
+  '<label style="margin-top:12px">Prévia da mensagem (dá para ajustar antes de enviar)<textarea id="crPrev" rows="6"></textarea></label><div class="er" id="crMiss"></div>'+
+  '<div class="fb" style="margin:6px 0 0;align-items:center"><a class="btn p wa" id="crWa" target="_blank" rel="noopener">Chamar no WhatsApp</a><button type="button" class="btn" data-kcopy>Copiar mensagem</button><span class="sub" id="crPh"></span></div>'+
+  (T.length?'':'<p class="sub">Crie mensagens em Ciclo do cliente › Mensagens prontas.</p>')}
+function crPrev(){var l=crLead(crOpen),ta=$('#crPrev');if(!l||!ta)return;var tp=S.crm.tpls.find(function(t){return t.id===crTpl});if(crMsg===null)ta.value=tp?crFill(tp.text,crVars(l)):'';else ta.value=crMsg;crHref()}
+function crHref(){var l=crLead(crOpen),a=$('#crWa'),ta=$('#crPrev');if(!a||!l||!ta)return;var u=crWa(l.phone),miss=ta.value.match(/\{[^{}\n]+\}/g)||[];
+ $('#crMiss').textContent=miss.length?'Variáveis sem valor: '+miss.join(', '):'';
+ if(u){a.href=u+'?text='+encodeURIComponent(ta.value);a.removeAttribute('aria-disabled');$('#crPh').textContent='Número: +'+u.split('/').pop()}
+ else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');$('#crPh').textContent='Informe um telefone válido (DDD + número).'}}
+function crToOp(l,addCli,go){l=crMat(l.id);if(!l)return;var nm=String(l.name||'').trim()||'Cliente',ex=S.clients.find(function(c){return c.name.toLowerCase()===nm.toLowerCase()});
+ var op=S.crm.ops.find(function(o){return o.leadId===l.id});
+ if(!op){op={id:crId('o'),leadId:l.id,name:ex?ex.name:nm,created:iso(T0()),routine:[],plan:[]};S.crm.ops.push(op)}
+ if(!ex&&addCli){var lg=autoLogin(nm)||'gg_cliente',b=lg,i=2;while(lg===S.admin.login||S.clients.some(function(c){return c.login===lg}))lg=b+(i++);S.clients.push({id:S.n++,name:nm,login:lg,pass:''})}
+ l.stage='operacional';l.opId=op.id;save();
+ if(go){$('#mLead').classList.remove('show');crOpen=null;crOpSel=op.id;crOpTab='cliente';view('operacional')}
+ render();toast('Cliente levado para o Operacional.')}
+function crDelLead(l){if(!confirm('Remover "'+(l.name||'lead')+'" do ciclo? A resposta do formulário continua guardada em Formulários.'))return false;
+ var op=S.crm.ops.find(function(o){return o.leadId===l.id});
+ if(op){var src=S.crm.leads.find(function(x){return x.id===l.id})||l;['kick','onb','answers','phone','company','notes'].forEach(function(k){if(src[k]!=null)op[k]=JSON.parse(JSON.stringify(src[k]))});op.leadId=null}
+ S.crm.leads=S.crm.leads.filter(function(x){return x.id!==l.id});if(l.replyId&&S.crm.hidden.indexOf(l.replyId)<0)S.crm.hidden.push(l.replyId);save();return true}
+$('#mLead').addEventListener('click',function(e){
+ if(e.target===this){crClose();return}
+ var w=e.target.closest('#crWa');if(w){if(!w.getAttribute('href')){e.preventDefault();return}var lw=crMat(crOpen);if(lw){lw.lastContact=new Date().toISOString();if(crStIdx(lw.stage)<crStIdx('contato'))lw.stage='contato';save();crmRender(true)}return}
+ var b=e.target.closest('button');if(!b)return;var d=b.dataset,l=crLead(crOpen);if(!l)return;
+ if(d.kclose!==undefined)return crClose();
+ if(d.ktab){crTab=d.ktab;crMsg=null;return crLeadRender()}
+ if(d.kst){l=crMat(crOpen);l.status=d.kst;save();crLeadRender();return crmRender(true)}
+ if(d.kcopy!==undefined){copyTxt($('#crPrev').value);return}
+ if(d.keditq){crSet=d.keditq;crClose();view('ciclo');$('#crSet').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(d.ktoop!==undefined){var cb=$('#crAddCli');return crToOp(l,cb?cb.checked:false,true)}
+ if(d.kgoop){$('#mLead').classList.remove('show');crOpen=null;crOpSel=d.kgoop;crOpTab='cliente';view('operacional');return crmRender(true)}
+ if(d.kdel!==undefined){if(crDelLead(l)){$('#mLead').classList.remove('show');crOpen=null;render()}return}});
+$('#mLead').addEventListener('input',function(e){var t=e.target,d=t.dataset;if(t.id==='crPrev'){crMsg=t.value;crHref();return}
+ var l=crMat(crOpen);if(!l)return;
+ if(d.kfld){l[d.kfld]=t.value;if(d.kfld==='phone')crHref();if(d.kfld==='name'){var h2=$('#mLeadB h2');if(h2)h2.textContent=t.value||'Sem nome'}if(d.kfld==='name'||d.kfld==='company')crPrev();save();return}
+ if(d.kvar!==undefined){l.vars=l.vars||{};l.vars[d.kvar]=t.value;crPrev();save();return}
+ if(d.kka!==undefined){l.kick=l.kick||{};l.kick[d.kka]=t.value;save();return}
+ if(d.koa!==undefined){l.onb=l.onb||{};l.onb[d.koa]=t.value;save();return}});
+$('#mLead').addEventListener('change',function(e){var t=e.target,d=t.dataset;
+ if(d.ktpl!==undefined){crTpl=t.value;crMsg=null;crPrev();return}
+ if(d.kstage!==undefined){var l=crMat(crOpen);if(!l)return;if(t.value==='operacional'&&!S.crm.ops.some(function(o){return o.leadId===l.id})){crTab='onb';crLeadRender();toast('Use “Ir para Operacional” no fim do Onboard.');return}l.stage=t.value;save();crmRender(true)}});
+
+/* Aba Ciclo: pipeline e configurações */
+$('#v-ciclo').addEventListener('click',function(e){
+ var b=e.target.closest('button,[data-kopen]');if(!b)return;var d=b.dataset;
+ if(d.knew!==undefined){var nl={id:crId('M'),name:'Novo lead',company:'',phone:'',date:new Date().toISOString(),answers:[],status:'prospect',stage:'prospeccao',vars:{},kick:{},onb:{},notes:''};S.crm.leads.push(nl);save();crmRender(true);crOpenLead(nl.id,'wa');setTimeout(function(){var i=$('#mLead [data-kfld="name"]');if(i){i.focus();i.select()}},30);return}
+ if(d.kf){crF=d.kf;return crCicloRender()}
+ if(d.kmv){var l=crLead(d.kl);if(!l)return;var ni=crStIdx(l.stage)+(+d.kmv);if(ni<0||ni>=CR_ST.length)return;
+  if(CR_ST[ni][0]==='operacional'){if(S.crm.ops.some(function(o){return o.leadId===l.id})){l=crMat(l.id);l.stage='operacional';save();return crBoardRender()}return crOpenLead(l.id,'onb')}
+  l=crMat(l.id);l.stage=CR_ST[ni][0];save();return crBoardRender()}
+ if(d.kwa){return crOpenLead(d.kwa,'wa')}
+ if(d.kopen){return crOpenLead(d.kopen)}
+ if(d.kset){crSet=d.kset;return crSetRender()}
+ if(d.ktadd!==undefined){var nt={id:crId('t'),name:'Nova mensagem',text:'Oi {primeiro_nome}, '};S.crm.tpls.push(nt);save();crSetRender();var ta=$('#crSet [data-ktt="'+nt.id+'"]');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
+ if(d.ktdel){var tp=S.crm.tpls.find(function(t){return t.id===d.ktdel});if(tp&&confirm('Apagar a mensagem "'+(tp.name||'')+'"?')){S.crm.tpls=S.crm.tpls.filter(function(t){return t!==tp});save();crSetRender()}return}
+ if(d.kchip){var tx=$('#crSet [data-ktt="'+d.kfor+'"]'),tt=S.crm.tpls.find(function(t){return t.id===d.kfor});if(!tx||!tt)return;var s=tx.selectionStart==null?tx.value.length:tx.selectionStart,en=tx.selectionEnd==null?s:tx.selectionEnd,ins='{'+d.kchip+'}';tx.value=tx.value.slice(0,s)+ins+tx.value.slice(en);tt.text=tx.value;save();tx.focus();tx.setSelectionRange(s+ins.length,s+ins.length);return}
+ if(d.kvadd!==undefined){S.crm.vars.push({key:'',val:''});save();crSetRender();var vi=$('#crSet [data-kvk="'+(S.crm.vars.length-1)+'"]');if(vi)vi.focus();return}
+ if(d.kvdel!==undefined){S.crm.vars.splice(+d.kvdel,1);save();return crSetRender()}
+ if(d.kqadd){var nq={id:crId('q'),q:''};S.crm[d.kqadd].push(nq);save();crSetRender();var qi=$('#crSet [data-kqt="'+d.kqadd+'|'+nq.id+'"]');if(qi)qi.focus();return}
+ if(d.kqdel){var p=d.kqdel.split('|');if(!confirm('Remover esta pergunta? As respostas já dadas a ela deixam de aparecer.'))return;S.crm[p[0]]=S.crm[p[0]].filter(function(q){return q.id!==p[1]});save();return crSetRender()}
+ if(d.kqmv){var m=d.kqmv.split('|'),A=S.crm[m[0]],i=A.findIndex(function(q){return q.id===m[1]}),j=i+(+m[2]);if(i<0||j<0||j>=A.length)return;var x=A[i];A[i]=A[j];A[j]=x;save();return crSetRender()}});
+$('#v-ciclo').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.kopen){e.preventDefault();crOpenLead(e.target.dataset.kopen)}});
+$('#v-ciclo').addEventListener('input',function(e){var t=e.target,d=t.dataset;
+ if(t.id==='crQ'){crQ=t.value.toLowerCase().trim();return crBoardRender()}
+ if(d.ktn!==undefined||d.ktt!==undefined){var tp=S.crm.tpls.find(function(x){return x.id===(d.ktn||d.ktt)});if(!tp)return;if(d.ktn!==undefined)tp.name=t.value;else tp.text=t.value;return save()}
+ if(d.kvk!==undefined){var v=S.crm.vars[+d.kvk];if(v){v.key=t.value;var sp=t.parentNode.querySelector('.sub');if(sp)sp.textContent='{'+(crSlug(t.value)||'…')+'}';save()}return}
+ if(d.kvv!==undefined){var v2=S.crm.vars[+d.kvv];if(v2){v2.val=t.value;save()}return}
+ if(d.kqt){var p=d.kqt.split('|'),q=S.crm[p[0]].find(function(x){return x.id===p[1]});if(q){q.q=t.value;save()}}});
+$('#v-ciclo').addEventListener('focusout',function(e){if(e.target.dataset&&e.target.dataset.kvk!==undefined)setTimeout(function(){if(!crTyping($('#v-ciclo')))crSetRender()},0)});
+
+/* Aba Operacional */
+function crOpRender(){var O=S.crm.ops,box=$('#opBox');
+ if(!O.some(function(o){return o.id===crOpSel}))crOpSel=O[0]?O[0].id:null;
+ $('#opSeg').innerHTML=O.map(function(o){return '<button type="button" data-kop="'+esc(o.id)+'" class="'+(o.id===crOpSel?'on':'')+'">'+esc(o.name)+'</button>'}).join('');$('#opSeg').style.display=O.length?'inline-flex':'none';
+ var o=O.find(function(x){return x.id===crOpSel});
+ if(!o){box.innerHTML='<div class="card"><p class="sub" style="margin:0">Nenhum cliente no Operacional ainda. Leve um lead pelo Ciclo do cliente (botão “Ir para Operacional”, no Onboard) ou adicione um cliente acima.</p></div>';return}
+ var lk=o.leadId&&S.crm.leads.some(function(x){return x.id===o.leadId}),cl=S.clients.some(function(c){return c.name===o.name});
+ var h='<div class="card" style="margin-bottom:14px"><div class="act" style="margin:0;align-items:center;flex-wrap:wrap"><span style="min-width:0"><h2 style="margin:0">'+esc(o.name)+'</h2><span class="sub">'+(lk?'Veio do Ciclo do cliente':'Cadastrado direto no Operacional')+' · desde '+fmt(o.created)+(cl?' · na aba Clientes':'')+'</span></span><div>'+(lk?'<button type="button" class="btn" data-kgolead="'+esc(o.leadId)+'">Ver lead</button>':'')+'<button type="button" class="btn d" data-kopdel="'+esc(o.id)+'">Remover</button></div></div></div>'+
+  '<div class="seg" style="display:inline-flex;margin:0 0 14px">'+[['cliente','Cliente'],['rotina','Rotina'],['plan','Planejamento']].map(function(t){return '<button type="button" data-kot="'+t[0]+'" class="'+(crOpTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ box.innerHTML=h+(crOpTab==='rotina'?crRotHtml(o):crOpTab==='plan'?crPlanHtml(o):crCliHtml(o,crOpSrc(o)))}
+function crCliHtml(o,src){var qa=function(t,list,key){var m=src[key]||{};return '<div class="card"><h3>'+t+'</h3>'+(list.length?list.map(function(q){var v=m[q.id]||'';return '<div class="qa"><b>'+esc(q.q)+'</b>'+(crEdit?'<textarea data-kopa="'+key+'|'+esc(q.id)+'" rows="2">'+esc(v)+'</textarea>':'<div class="note" style="margin:0">'+(v?esc(v):'<span class="sub">Sem resposta</span>')+'</div>')+'</div>'}).join(''):'<p class="sub">Nenhuma pergunta cadastrada. Crie no Ciclo do cliente › Perguntas.</p>')+'</div>'};
+ var w=crWa(src.phone),inf=crEdit?'<div class="fg" style="margin-top:6px"><label>Telefone<input data-kopf="phone" type="tel" value="'+esc(src.phone||'')+'"></label><label>Empresa<input data-kopf="company" value="'+esc(src.company||'')+'"></label></div>':'<div class="sub">'+([src.company?'Empresa: '+esc(src.company):'',src.phone?'Telefone: '+esc(src.phone):''].filter(Boolean).join(' · ')||'Sem telefone ou empresa cadastrados.')+'</div>';
+ return '<div class="card" style="margin-bottom:14px"><div class="act" style="margin:0 0 10px;align-items:center"><h3 style="margin:0">Informações</h3><button type="button" class="btn'+(crEdit?' p':'')+'" data-kedit>'+(crEdit?'Concluir edição':'Editar')+'</button></div>'+inf+
+  (w&&!crEdit?'<a class="btn wa" style="margin-top:10px" target="_blank" rel="noopener" href="'+w+'">Chamar no WhatsApp</a>':'')+((src.answers||[]).length?'<details style="margin-top:12px"><summary class="tgl" style="cursor:pointer">Respostas do formulário</summary><div class="note">'+src.answers.map(function(a){return '<b>'+esc(a.label)+':</b> '+esc(a.value||'—')}).join('\n')+'</div></details>':'')+'</div>'+
+  '<div class="crg">'+qa('Kickoff',S.crm.kq,'kick')+qa('Onboard',S.crm.oq,'onb')+'</div>'}
+function crRotHtml(o){o.routine=o.routine||[];
+ return '<div class="card pbox"><h3>Nova tarefa da rotina</h3><form id="opRF" class="fb" style="margin:0" autocomplete="off"><input id="opRT" placeholder="Ex.: Responder directs, publicar stories" required style="flex:1;min-width:200px"><select id="opRQ">'+CR_FQ.map(function(f){return '<option value="'+f[0]+'">'+f[1]+'</option>'}).join('')+'</select><button class="btn p">Adicionar</button></form></div>'+
+ CR_FQ.map(function(f){var L=o.routine.filter(function(r){return r.freq===f[0]}),k=crPer(f[0]),dn=L.filter(function(r){return r.doneKey===k}).length;
+  return '<div class="card" style="margin-bottom:14px"><div class="act" style="margin:0 0 6px;align-items:center"><h3 style="margin:0">'+f[1]+'</h3><span class="sub">'+dn+'/'+L.length+' feitas '+f[2]+'</span></div>'+(L.length?'<div class="pbar"><span style="width:'+(dn/L.length*100).toFixed(0)+'%"></span></div>'+L.map(function(r){var ok=r.doneKey===k;return '<div class="rk'+(ok?' ok':'')+'"><label class="inl" style="flex:1;min-width:0"><input type="checkbox" data-krd="'+esc(r.id)+'"'+(ok?' checked':'')+'><span class="rt">'+esc(r.title)+'</span></label>'+(r.doneAt&&!ok?'<span class="sub">última vez: '+fmt(r.doneAt)+'</span>':'')+'<button type="button" class="btn d" style="padding:5px 10px" data-krdel="'+esc(r.id)+'">Remover</button></div>'}).join(''):'<p class="sub" style="margin:6px 0 0">Nenhuma tarefa nesta frequência.</p>')+'</div>'}).join('')}
+function crPlanHtml(o){o.plan=o.plan||[];
+ var y=+crCal.slice(0,4),m=+crCal.slice(5,7)-1,first=new Date(y,m,1),start=new Date(y,m,1-((first.getDay()+6)%7)),td=iso(T0()),cal='';
+ for(var i=0;i<42;i++){var dd=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),s=iso(dd),its=o.plan.filter(function(p){return p.date===s});
+  cal+='<div class="cd'+(dd.getMonth()!==m?' out':'')+(s===td?' td':'')+'"'+(its.length?' data-n="'+its.length+'"':'')+'><b>'+dd.getDate()+'</b>'+its.map(function(p){return '<span class="ci '+esc(p.status)+'" title="'+esc(p.type+': '+p.title)+'">'+esc(p.title)+'</span>'}).join('')+'</div>';
+  if(i%7===6&&i>=27&&new Date(start.getFullYear(),start.getMonth(),start.getDate()+i+1).getMonth()!==m)break}
+ var items=o.plan.filter(function(p){return String(p.date||'').slice(0,7)===crCal}).sort(function(a,b){return a.date.localeCompare(b.date)}),lbl=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});lbl=lbl.charAt(0).toUpperCase()+lbl.slice(1);
+ return '<div class="card pbox"><h3>Novo item do planejamento</h3><form id="opPF" class="fb" style="margin:0" autocomplete="off"><input type="date" id="opPD" required value="'+(crCal===td.slice(0,7)?td:crCal+'-01')+'"><input id="opPT" placeholder="O que será feito" required style="flex:1;min-width:180px"><select id="opPY">'+CR_PT.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select><select id="opPS">'+CR_PS.map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>'}).join('')+'</select><button class="btn p">Adicionar</button></form></div>'+
+  '<div class="card" style="margin-bottom:14px"><div class="act" style="margin:0 0 10px;align-items:center"><button type="button" class="btn" data-kcal="-1" title="Mês anterior">‹</button><h3 style="margin:0">'+lbl+'</h3><button type="button" class="btn" data-kcal="1" title="Próximo mês">›</button></div><div class="cal">'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(function(w){return '<div class="cw">'+w+'</div>'}).join('')+cal+'</div></div>'+
+  '<div class="card"><h3>Itens do mês ('+items.length+')</h3>'+(items.length?items.map(function(p){var id=esc(p.id),tk=p.taskId&&S.tasks.some(function(t){return t.id===p.taskId});return '<div class="prow"><span>'+fmt(p.date)+'</span><b class="pt">'+esc(p.title)+'</b><span><span class="pill" style="background:var(--act);color:var(--text)">'+esc(p.type)+'</span></span><select data-kps="'+id+'">'+CR_PS.map(function(s){return '<option value="'+s[0]+'"'+(p.status===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select><span class="qb">'+(tk?'<span class="sub">Virou demanda</span>':'<button type="button" data-kptask="'+id+'" title="Criar uma demanda na Visão geral">→ Demanda</button>')+'<button type="button" data-kpdel="'+id+'" style="color:#dc2626">Remover</button></span></div>'}).join(''):'<p class="sub">Nada planejado neste mês.</p>')+'</div>'}
+function crCurOp(){return S.crm.ops.find(function(o){return o.id===crOpSel})}
+$('#v-operacional').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,o=crCurOp();
+ if(d.kop){crOpSel=d.kop;crEdit=false;return crOpRender()}
+ if(!o)return;
+ if(d.kot){crOpTab=d.kot;crEdit=false;return crOpRender()}
+ if(d.kedit!==undefined){crEdit=!crEdit;return crOpRender()}
+ if(d.kgolead){view('ciclo');return crOpenLead(d.kgolead,'kick')}
+ if(d.kopdel){if(!confirm('Remover '+o.name+' do Operacional? A rotina e o planejamento deste cliente serão apagados. O lead e a aba Clientes não mudam.'))return;S.crm.ops=S.crm.ops.filter(function(x){return x!==o});var l=o.leadId&&S.crm.leads.find(function(x){return x.id===o.leadId});if(l){l.stage='onboard';delete l.opId}save();return render()}
+ if(d.krdel){o.routine=o.routine.filter(function(r){return r.id!==d.krdel});save();return crOpRender()}
+ if(d.kcal){var y=+crCal.slice(0,4),m=+crCal.slice(5,7)-1+(+d.kcal),nd=new Date(y,m,1);crCal=iso(nd).slice(0,7);return crOpRender()}
+ if(d.kpdel){o.plan=o.plan.filter(function(p){return p.id!==d.kpdel});save();return crOpRender()}
+ if(d.kptask){var p=o.plan.find(function(x){return x.id===d.kptask});if(!p)return;var t={id:S.n++,title:p.title,client:o.name,date:p.date||'',status:'todo',channel:'',notes:'Planejamento ('+p.type+')',tags:[]};S.tasks.push(t);p.taskId=t.id;save();render();toast('Demanda criada na Visão geral.');return}});
+$('#v-operacional').addEventListener('change',function(e){var t=e.target,d=t.dataset,o=crCurOp();if(!o)return;
+ if(d.krd){var r=o.routine.find(function(x){return x.id===d.krd});if(!r)return;if(t.checked){r.prevAt=r.doneAt||'';r.doneAt=iso(T0());r.doneKey=crPer(r.freq)}else{r.doneKey='';r.doneAt=r.prevAt||''}save();return crOpRender()}
+ if(d.kps){var p=o.plan.find(function(x){return x.id===d.kps});if(p){p.status=t.value;save();crOpRender()}}});
+$('#v-operacional').addEventListener('input',function(e){var t=e.target,d=t.dataset,o=crCurOp();if(!o)return;var src=crOpSrc(o);
+ if(d.kopa){var p=d.kopa.split('|');src[p[0]]=src[p[0]]||{};src[p[0]][p[1]]=t.value;return save()}
+ if(d.kopf){src[d.kopf]=t.value;return save()}});
+$('#v-operacional').addEventListener('submit',function(e){e.preventDefault();var f=e.target,o=crCurOp();
+ if(f.id==='opAddF'){var nm=$('#opAddN').value.trim();if(!nm)return;var ex=S.crm.ops.find(function(x){return x.name.toLowerCase()===nm.toLowerCase()});if(ex){crOpSel=ex.id;$('#opAddN').value='';return crOpRender()}
+  var c=S.clients.find(function(x){return x.name.toLowerCase()===nm.toLowerCase()}),no={id:crId('o'),leadId:null,name:c?c.name:nm,created:iso(T0()),phone:'',company:'',kick:{},onb:{},answers:[],routine:[],plan:[]};S.crm.ops.push(no);crOpSel=no.id;crOpTab='cliente';$('#opAddN').value='';$('#opAddN').blur();save();return crOpRender()}
+ if(!o)return;
+ if(f.id==='opRF'){var tt=$('#opRT').value.trim();if(!tt)return;o.routine.push({id:crId('r'),title:tt,freq:$('#opRQ').value,doneKey:'',doneAt:''});save();crOpRender();var ri=$('#opRT');if(ri)ri.focus();return}
+ if(f.id==='opPF'){var pt=$('#opPT').value.trim(),pd=$('#opPD').value;if(!pt||!pd)return;o.plan.push({id:crId('p'),date:pd,title:pt,type:$('#opPY').value,status:$('#opPS').value});crCal=pd.slice(0,7);save();crOpRender();return}});
 
 render();if(CP)view('aprovacao-geral');
 }
