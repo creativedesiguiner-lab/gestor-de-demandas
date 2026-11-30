@@ -213,7 +213,22 @@ textarea{border-radius:16px}
 .feed-cap{white-space:pre-wrap;margin:8px 0;line-height:1.5}
 .gdraft{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
 .gdraft img{width:84px;height:112px;object-fit:cover;border-radius:10px}.gdraft textarea{min-height:70px;margin-bottom:0!important}
-.cpsw{display:none;width:fit-content;max-width:100%;margin:0 0 18px}body.cp .cpsw{display:flex}
+.cpsw{display:flex;width:fit-content;max-width:100%;margin:0 0 18px}
+/* Proposta do formulário público (cliente escolhe o plano) */
+.ppx{position:fixed;inset:0;overflow:auto;padding:28px 16px 60px;z-index:20}
+.ppc{max-width:860px;margin:0 auto;background:var(--card);color:var(--text);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+.pph{padding:28px 30px 8px}.pph small{letter-spacing:.18em;font-weight:800;color:var(--muted)}.pph h1{margin:6px 0 2px;font-size:30px;letter-spacing:-.3px}
+.ppseg{display:flex;gap:8px;flex-wrap:wrap;padding:10px 30px}
+.ppseg button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:10px 20px;font-weight:800;letter-spacing:.05em}
+.ppseg button.on{border-color:transparent;background:var(--ppg);color:#fff}
+.ppb{display:grid;grid-template-columns:1.3fr .9fr;gap:18px;padding:14px 30px 28px;align-items:stretch}
+.ppl h3,.ppr span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.ppl ul{list-style:none;margin:0;padding:0}.ppl li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}.ppl li:before{content:"✓";position:absolute;left:4px;font-weight:900;color:var(--pri)}
+.ppr{background:var(--col);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;justify-content:center;text-align:center}.ppr b{font-size:34px;letter-spacing:-.5px}
+.ppr .btn.p{background:var(--ppg)!important;color:#fff!important;width:100%}
+.ppf{padding:0 30px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gprev{height:34px;border-radius:12px;margin-top:8px}
+@media(max-width:640px){.ppb{grid-template-columns:1fr}.pph,.ppseg,.ppb,.ppf{padding-left:18px;padding-right:18px}}
 body.cp #agLink{display:none!important}
 @media(max-width:650px){.feed-grid{gap:3px}.gdraft{grid-template-columns:64px minmax(0,1fr)}.gdraft img{width:64px;height:86px}.gdraft>.btn{grid-column:2;justify-self:start}.feed-detail{grid-template-columns:1fr}.feed-detail img{max-height:48vh}}
 
@@ -329,6 +344,7 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 <section class="sec" id="v-clientes">
  <div class="top"><div><h1>Clientes</h1><div class="sub">Kickoff e onboard de cada cliente, acesso (login e senha) e cadastro.</div></div><button class="btn p" id="newCli">+ Novo cliente</button></div>
  <div class="card pbox"><h3>Kickoff e onboard</h3><form id="cxF" autocomplete="off"><input id="cxN" list="cl" placeholder="Nome do cliente (novo ou existente)" required><label>Kickoff<textarea id="cxK" rows="6" placeholder="Cole aqui as respostas do kickoff"></textarea></label><label style="margin-top:10px">Onboard<textarea id="cxB" rows="6" placeholder="Cole aqui as respostas do onboard"></textarea></label><button class="btn p" style="margin-top:10px">Enviar</button> <span class="sub">Se o cliente já existir, o texto entra embaixo do que já está salvo.</span></form></div>
+ <div class="card pbox"><h3>Serviços que fazemos</h3><div class="sub" style="margin-bottom:10px">Lista usada em cada cliente: clique no cliente abaixo e marque os serviços que você faz para ele.</div><div id="svList"></div><form id="svF" class="fb" style="margin:8px 0 0" autocomplete="off"><input id="svN" placeholder="Novo serviço (ex.: Gestão de tráfego)" required style="flex:1;min-width:200px"><button class="btn">+ Serviço</button></form></div>
  <div class="card" id="clist"></div>
  <div class="card pbox" style="margin-top:14px;max-width:520px"><h3>Senha do administrador</h3><div class="sub" style="margin-bottom:10px">Login: <b id="admLg"></b></div><form id="admPwF" autocomplete="off"><input id="cPw" type="password" placeholder="Nova senha" autocomplete="new-password" required><input id="cPw2" type="password" placeholder="Repita a nova senha" autocomplete="new-password" required><button class="btn p">Salvar senha</button> <span class="sub" id="cPm"></span></form></div>
 </section>
@@ -353,7 +369,7 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 <section class="sec" id="v-rotina">
  <div class="top"><div><h1>Rotina</h1><div class="sub">Tarefas que se repetem, separadas por cliente. Marque feito ou não feito e ela vai para a próxima data.</div></div></div>
  <div class="grid" id="roStats"></div>
- <div class="card pbox" style="margin-top:14px"><h3>Nova rotina</h3><form id="roF" class="fb" style="margin:0" autocomplete="off"><input id="roC" list="cl" placeholder="Cliente" required style="flex:1;min-width:150px"><input id="roT" placeholder="O que fazer (ex.: Publicar stories)" required style="flex:2;min-width:200px"><select id="roQ"><option>Diária</option><option selected>Semanal</option><option>Mensal</option></select><input type="date" id="roD" required title="Primeira data"><button class="btn p">Adicionar</button></form></div>
+ <div class="card pbox" style="margin-top:14px"><h3>Nova rotina</h3><form id="roF" class="fb" style="margin:0" autocomplete="off"><input id="roC" list="cl" placeholder="Cliente" required style="flex:1;min-width:150px"><input id="roT" placeholder="O que fazer (ex.: Publicar stories)" required style="flex:2;min-width:200px"><select id="roQ"><option>Diária</option><option selected>Semanal</option><option>Mensal</option><option>Dias da semana</option></select><input type="date" id="roD" required title="Primeira data"><button class="btn p">Adicionar</button><div id="roW" class="tfb" style="display:none;width:100%"><span class="sub">Repetir em:</span><label class="inl"><input type="checkbox" value="1"> Seg</label><label class="inl"><input type="checkbox" value="2"> Ter</label><label class="inl"><input type="checkbox" value="3"> Qua</label><label class="inl"><input type="checkbox" value="4"> Qui</label><label class="inl"><input type="checkbox" value="5"> Sex</label><label class="inl"><input type="checkbox" value="6"> Sáb</label><label class="inl"><input type="checkbox" value="0"> Dom</label></div></form></div>
  <div class="seg" id="roSeg" style="display:inline-flex;margin:0 8px 14px"></div>
  <div id="roList"></div>
 </section>
@@ -362,9 +378,12 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
  <div id="due"></div>
 </section>
 <section class="sec" id="v-insights">
- <div class="top"><div><h1>Insights</h1><div class="sub">Escreva o nome da rede social e compare o valor antigo com o novo.</div></div></div>
+ <div class="top"><div><h1>Insights</h1><div class="sub">Em construção.</div></div></div>
+ <div class="card" style="text-align:center;padding:40px 20px"><div class="pfok">⚙</div><h3>Em construção</h3><p class="sub" style="margin:0">Esta aba ainda está sendo montada. As comparações já salvas continuam guardadas.</p></div>
+ <div style="display:none" aria-hidden="true">
  <div class="card pbox"><h3>Nova comparação</h3><form id="insF" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="insN" placeholder="Rede social (ex.: Instagram)" required style="flex:2;min-width:180px;margin:0;width:auto"><input id="insO" type="number" step="any" placeholder="Antigo" required style="flex:1;min-width:110px;margin:0;width:auto"><input id="insW" type="number" step="any" placeholder="Novo" required style="flex:1;min-width:110px;margin:0;width:auto"><button class="btn p">Adicionar</button></form><div class="sub" style="margin-top:8px">A diferença em porcentagem é calculada na hora: (novo − antigo) ÷ antigo.</div></div>
  <div class="card"><div id="insList"></div></div>
+ </div>
 </section>
 <section class="sec" id="v-processos">
  <div class="top"><div><h1>Processos</h1><div class="sub">Comercial, financeiro, operação da agência, produtos e holding: 19 etapas editáveis, do primeiro contato à renovação.</div></div><div id="pbtns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="szProc" title="Voltar os quadros ao tamanho padrão">↺ Tamanho padrão</button><button class="btn" id="pdfProc">⬇ Baixar PDF</button><button class="btn p" id="newProc">+ Novo processo</button></div></div>
@@ -388,10 +407,12 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
  <div id="agpr"></div>
 </section>
 <section class="sec" id="v-formularios">
- <div class="top"><div><h1>Formulários</h1><div class="sub">Crie formulários, copie o link para compartilhar e receba as respostas aqui.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-fkind="kickoff">+ Formulário de kickoff</button><button class="btn" type="button" data-fkind="onboard">+ Formulário de onboard</button><button class="btn p" id="formNew">+ Criar formulário</button></div></div>
+ <div class="top"><div><h1>Formulários</h1><div class="sub" id="fTabSub">Crie formulários, copie o link para compartilhar e receba as respostas aqui.</div></div><div id="fTopBtns" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+ <div class="seg" id="fTabs" style="display:inline-flex;margin:0 8px 16px"><button type="button" data-ftab="form" class="on">Formulário</button><button type="button" data-ftab="cli">Formulário de cliente</button></div>
  <div class="grid" id="formStats"></div>
  <div class="fg2"><div class="card"><h3>Meus formulários</h3><div id="formList"></div></div><div class="card"><h3>Editor</h3><div id="formEditor"><p class="sub">Selecione um formulário ou clique em + Criar formulário.</p></div></div></div>
  <div class="card" style="margin-top:16px"><div class="top" style="margin:0 0 10px"><h3 style="margin:0">Respostas recebidas</h3><div class="fb" style="margin:0"><select id="frSel"></select><button class="btn" id="frCsv" type="button">⬇ Baixar CSV</button></div></div><div id="formResponses"></div></div>
+ <div class="card" id="qrBox" style="margin-top:16px"></div>
 </section>
 </main>
 </div>
@@ -500,6 +521,15 @@ function propHtml(reply,force,th){var ans=reply.answers||[],a=ans.find(function(
   '<div class="pr"><span>Investimento</span><b>'+pkBRL(c.pick.price)+'</b></div>'+
   (c.miss.length?'<div class="nt">Também pedido: '+c.miss.map(fx).join(', ')+'.'+(c.up?' Incluído no pacote '+fx(c.up.name)+' ('+pkBRL(c.up.price)+').':'')+'</div>':'')+
   '<div class="ft">Proposta gerada a partir das respostas do formulário em '+dt+'.</div><button class="np" onclick="print()">Imprimir / salvar PDF</button></div></div></body></html>'}
+/* Proposta do formulário: f.prop={on,g1,g2,pk:[{name,sv,price}x3]}. O cliente escolhe o plano antes de a resposta ser salva. */
+function ppPlans(f){return pkList(f&&f.prop&&f.prop.pk).filter(function(p){return p.sv.length||!isNaN(p.price)})}
+function ppOn(f){return !!(f&&!f.kind&&f.prop&&f.prop.on&&ppPlans(f).length)}
+function ppGrad(f){var a=(f&&f.prop&&f.prop.g1)||'#7c3aed',b=(f&&f.prop&&f.prop.g2)||a;return 'linear-gradient(135deg,'+a+','+b+')'}
+function ppCard(f,who,emp,k){var P=ppPlans(f),p=P.find(function(x){return x.i===k})||P[0];if(!p)return '';
+ return '<div class="ppc"><div class="pph"><small>PROPOSTA PARA</small><h1>'+fx(who||'Você')+'</h1>'+(emp&&emp!==who?'<div class="sub">'+fx(emp)+'</div>':'')+'</div>'+
+  '<div class="ppseg">'+P.map(function(x){return '<button type="button" data-ppk="'+x.i+'" class="'+(x.i===p.i?'on':'')+'">'+fx(x.name)+'</button>'}).join('')+'</div>'+
+  '<div class="ppb"><div class="ppl"><h3>Serviços</h3><ul>'+(p.sv.map(function(s){return '<li>'+fx(s)+'</li>'}).join('')||'<li>Serviços a definir</li>')+'</ul></div><div class="ppr"><span>Investimento</span><b>'+pkBRL(p.price)+'</b><button type="button" class="btn p" data-ppgo="'+p.i+'">Quero o plano '+fx(p.name)+'</button></div></div>'+
+  '<div class="ppf"><button type="button" class="btn" data-ppback>← Voltar e editar respostas</button><span class="pfe" style="margin:0"></span></div></div>'}
 function fieldHtml(q,i){
  var req=!!q.required,t=q.type||'text',op=q.options||[],ttl='<span class="qt">'+fx(q.label||'Pergunta')+(req?' <span class="rq">*</span>':'')+'</span>';
  if(t==='invest'){var sv=pkSvcs(q.pk);return '<label class="qf">'+ttl+'<input data-fa="'+i+'" type="text" inputmode="decimal" maxlength="40" placeholder="Ex.: 2.000"'+(req?' required':'')+'></label>'+(sv.length?'<div class="qf"><span class="qt">'+fx(q.slabel||'Quais serviços você quer?')+'</span><div class="opts">'+sv.map(function(s){return '<label class="op"><input type="checkbox" data-fs="'+i+'" value="'+fx(s)+'"><span>'+fx(s)+'</span></label>'}).join('')+'</div></div>':'')}
@@ -554,6 +584,7 @@ async function publicForm(id){
  if(!f)return msg('Formulário não encontrado. O link pode estar incorreto ou o formulário foi removido.');
  document.title=f.title||'Formulário';
  if(f.active===false)return msg('Este formulário não está recebendo respostas no momento.');
+ if(ppOn(f)){document.body.style.background=ppGrad(f);document.body.style.backgroundAttachment='fixed'}
  var show=function(){
   box.innerHTML='<div class="pf"><div class="card pfc">'+formHtml(f)+'</div></div>';
   var form=box.querySelector('form');if(!form)return;
@@ -563,12 +594,25 @@ async function publicForm(id){
    var g=groupErr(f,form);if(g){er.textContent=g;return}
    var ans=collectAns(f,form),first=ans.filter(function(a){return a.value})[0];
    var reply={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),formId:f.id,formTitle:f.title||'Formulário',date:new Date().toISOString(),name:first?String(first.value).slice(0,80):'',answers:ans,seen:false};
+   if(ppOn(f))return choose(reply);
    bt.disabled=true;bt.textContent='Enviando…';
    try{await submitReply(f.id,reply);thanks(reply)}
    catch(x){bt.disabled=false;bt.textContent=f.btn||'Enviar';er.textContent=(x&&x.message==='closed')?'Este formulário não está mais recebendo respostas.':'Não foi possível enviar agora. Verifique sua conexão e tente de novo.'}})};
+ var choose=function(reply){
+  var who=propPerson(reply.answers)||reply.name,emp=propCompany(reply.answers),pc=box.querySelector('.pf'),ov=document.createElement('div'),k=null,busy=false;
+  ov.className='ppx';ov.style.background=ppGrad(f);ov.style.setProperty('--ppg',ppGrad(f));
+  var draw=function(){ov.innerHTML=ppCard(f,who,emp,k)};draw();if(pc)pc.style.display='none';box.appendChild(ov);ov.scrollTop=0;
+  ov.addEventListener('click',async function(e){var b=e.target.closest('button');if(!b||busy)return;
+   if(b.dataset.ppk!==undefined){k=+b.dataset.ppk;return draw()}
+   if(b.hasAttribute('data-ppback')){ov.remove();if(pc)pc.style.display='';return}
+   if(b.dataset.ppgo!==undefined){var p=ppPlans(f).find(function(x){return x.i===+b.dataset.ppgo});if(!p)return;
+    var rep=JSON.parse(JSON.stringify(reply));rep.plan={i:p.i,name:p.name,price:p.price,sv:p.sv};rep.answers.push({label:'Plano escolhido',value:p.name+' · '+pkBRL(p.price)});
+    busy=true;b.disabled=true;b.textContent='Enviando…';var er=ov.querySelector('.pfe');er.textContent='';
+    try{await submitReply(f.id,rep);ov.remove();thanks(rep)}
+    catch(x){busy=false;b.disabled=false;b.textContent='Quero o plano '+p.name;er.textContent=(x&&x.message==='closed')?'Este formulário não está mais recebendo respostas.':'Não foi possível enviar agora. Verifique sua conexão e tente de novo.'}}})};
  var thanks=function(reply){
   var sp=reply&&(f.fields||[]).some(function(q){return q.type==='invest'&&q.showProp}),ph=sp?propHtml(reply,null,th):'';
-  box.innerHTML='<div class="pf"><div class="card pfc" style="text-align:center"><div class="pfok">✓</div><h1>Resposta enviada</h1><div class="pd">'+fx(f.thanks||'Obrigado! Sua resposta foi enviada.')+'</div>'+(ph?'<iframe id="pfProp" title="Sua proposta" style="width:100%;height:80vh;border:0;border-radius:16px;margin-bottom:14px;background:#fff"></iframe>':'')+'<button class="btn" id="pfAgain" type="button">Enviar outra resposta</button></div></div>';
+  box.innerHTML='<div class="pf"><div class="card pfc" style="text-align:center"><div class="pfok">✓</div><h1>Resposta enviada</h1><div class="pd">'+fx(f.thanks||'Obrigado! Sua resposta foi enviada.')+'</div>'+(reply&&reply.plan?'<div class="note" style="text-align:center;margin-bottom:14px">Plano escolhido: <b>'+fx(reply.plan.name)+'</b> · '+pkBRL(reply.plan.price)+'</div>':'')+(ph?'<iframe id="pfProp" title="Sua proposta" style="width:100%;height:80vh;border:0;border-radius:16px;margin-bottom:14px;background:#fff"></iframe>':'')+'<button class="btn" id="pfAgain" type="button">Enviar outra resposta</button></div></div>';
   if(ph)document.getElementById('pfProp').srcdoc=ph;
   document.getElementById('pfAgain').onclick=show;window.scrollTo(0,0)};
  show()}
@@ -598,7 +642,10 @@ var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':
 function nextD(s,f){if(f==='Diária')return add(s,1);if(f==='Semanal')return add(s,7);var d=P(s);d.setMonth(d.getMonth()+1);return iso(d)}
 var ST=[['todo','A fazer'],['doing','Em andamento'],['done','Finalizado']];var hideTD=false;try{hideTD=localStorage.getItem('demandas-hide-td')==='1'}catch(x){}
 var df='Todos',dq='',tf=[];
-var VIEWS=[['dashboard','Demanda'],['rotina','Rotina'],['clientes','Clientes'],['ciclo','Ciclo do cliente'],['operacional','Operacional'],['vencimentos','Vencimentos'],['insights','Insights'],['processos','Processos'],['aprovacao','Post avulso'],['aprovacao-geral','Aprovação geral'],['formularios','Formulários']];
+var VIEWS=[['dashboard','Demanda'],['rotina','Rotina'],['clientes','Clientes'],['operacional','Operacional'],['aprovacao-geral','Aprovação'],['formularios','Formulários'],['insights','Insights'],['processos','Processos']];
+/* Abas escondidas do menu (dados mantidos): Ciclo do cliente, Vencimentos. Post avulso fica dentro de Aprovação. */
+var VX={ciclo:'Ciclo do cliente',vencimentos:'Vencimentos',aprovacao:'Aprovação · Post avulso','aprovacao-geral':'Aprovação · Aprovação geral'};
+var VIEWS_OLD=[['vencimentos','Vencimentos'],['insights','Insights'],['processos','Processos'],['aprovacao','Post avulso'],['aprovacao-geral','Aprovação geral'],['formularios','Formulários']];
 var S;
 function seed(){var t=iso(T0());return {n:10,tasks:[
 {id:1,title:'Criar calendário de conteúdo',client:'Signet',date:add(t,1),status:'todo',channel:'Instagram',notes:''},
@@ -635,7 +682,7 @@ var PROC_STAGES=[
 var PROC_V=3;
 function ensureProcStages(){var old=Array.isArray(S.proc)?S.proc:[],custom=old.filter(function(p){return !p.stageKey&&((p.title||'').trim()||(p.text||'').trim())}),byKey={};old.forEach(function(p){if(p.stageKey)byKey[p.stageKey]=p});var force=(S.procV||0)!==PROC_V;var next=PROC_STAGES.map(function(t){var p=byKey[t.key];if(p&&!force)return p;return {id:p?p.id:S.n++,stageKey:t.key,title:t.title,text:t.text}});var changed=force||old.length!==next.length+custom.length||PROC_STAGES.some(function(t){return !byKey[t.key]});S.proc=next.concat(custom);S.procV=PROC_V;return changed}
 
-function norm(){S.n=S.n||10;S.clients=S.clients||[];S.admin=S.admin||{login:'gg_adm',pass:''};S.appr=S.appr||[];S.apprG=S.apprG||[];S.tags=S.tags||[];S.ins=S.ins||[];S.forms=S.forms||[];S.formReplies=S.formReplies||[];S.formRepliesDel=S.formRepliesDel||[];S.proc=S.proc||[{id:S.n++,title:'',text:''}];crmNorm();if(rotNorm())setTimeout(save,0)}norm();var procSeeded=ensureProcStages();
+function norm(){S.n=S.n||10;S.clients=S.clients||[];S.admin=S.admin||{login:'gg_adm',pass:''};S.appr=S.appr||[];S.apprG=S.apprG||[];S.tags=S.tags||[];S.ins=S.ins||[];S.forms=S.forms||[];S.formReplies=S.formReplies||[];S.formRepliesDel=S.formRepliesDel||[];S.proc=S.proc||[{id:S.n++,title:'',text:''}];crmNorm();if(!Array.isArray(S.svcs))S.svcs=[{id:'sv1',name:'Gestão de redes sociais'},{id:'sv2',name:'Tráfego pago'},{id:'sv3',name:'Site / landing page'},{id:'sv4',name:'Identidade visual'},{id:'sv5',name:'Fotos e vídeos'}];if(rotNorm())setTimeout(save,0)}norm();var procSeeded=ensureProcStages();
 var saveT,warned=false,dirty=false,pendingRemote=null,touchDragging=false,lastUpd=window.__U?Date.parse(window.__U):0,COARSE=matchMedia('(pointer:coarse)').matches;
 function mergeReplies(cb){
  if(!(S.forms&&S.forms.length)&&!(S.formReplies&&S.formReplies.length))return cb();
@@ -693,7 +740,7 @@ function render(){
  $('#due').innerHTML=gs.map(function(g){var l=open.filter(function(t){return g[1](diff(t.date))}).sort(byDate);return l.length?'<div class="card" style="margin-bottom:14px"><h3>'+g[0]+' ('+l.length+')</h3>'+l.map(function(t){return '<div class="row task-open" data-id="'+t.id+'" style="cursor:pointer"><div><strong>'+esc(t.title)+'</strong><div class="sub">'+esc(t.client)+'</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span class="'+dueLbl(t)[1]+'">'+fmt(t.date)+'</span><span class="dd" style="margin:0"><button data-d="1">+1 dia</button><button data-d="3">+3 dias</button></span></div></div>'}).join('')+'</div>':''}).join('')||'<div class="card">Nenhum vencimento pendente.</div>';
  renderProc();renderTagAdmin();renderIns();updBadge();if(!(document.activeElement&&$('#appr').contains(document.activeElement)))renderAppr();var ae2=document.activeElement;if(!(ae2&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae2.tagName)&&$('#agpr').contains(ae2)))agRender();formsRender();applyThemeS();crmRender();
 }
-function view(v){var nm=v==='tagsdem'?['','Demanda · Demandas com tags']:VIEWS.find(function(x){return x[0]===v});$('#bc').textContent=nm?nm[1]:'';document.querySelectorAll('.sec').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});document.querySelectorAll('.nav').forEach(function(x){x.classList.toggle('on',x.dataset.v===(v==='tagsdem'?'dashboard':v))});try{window.scrollTo(0,0)}catch(e){}}
+function view(v){var nm=v==='tagsdem'?['','Demanda · Demandas com tags']:(VX[v]?[v,VX[v]]:VIEWS.find(function(x){return x[0]===v}));$('#bc').textContent=nm?nm[1]:'';document.querySelectorAll('.sec').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});var nv=v==='tagsdem'?'dashboard':v==='aprovacao'?'aprovacao-geral':v;document.querySelectorAll('.nav').forEach(function(x){x.classList.toggle('on',x.dataset.v===nv)});try{window.scrollTo(0,0)}catch(e){}}
 var IC={dashboard:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',clientes:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-4-5.5"/>',recorrentes:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',rotina:'<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',vencimentos:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',insights:'<path d="M5 20V10M12 20V4M19 20v-7"/>',processos:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',aprovacao:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','aprovacao-geral':'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>' ,ciclo:'<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',operacional:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',formularios:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>'};
 var nh=VIEWS.map(function(v){return '<button class="nav'+(v[0]==='dashboard'?' on':'')+'" data-v="'+v[0]+'"><svg class="i" viewBox="0 0 24 24">'+IC[v[0]]+'</svg><span class="tx">'+v[1]+'</span></button>'}).join('');
 $('#navS').innerHTML=nh;$('#navT').innerHTML=nh;
@@ -810,7 +857,7 @@ function pdfProc(){var P=S.proc.filter(function(p){return (p.title||'').trim()||
   d.save('processos.pdf')},function(){printProc(P)})}
 document.addEventListener('input',function(e){var t=e.target,p;if(t.dataset&&(t.dataset.pt||t.dataset.px)){p=S.proc.find(function(x){return x.id==(t.dataset.pt||t.dataset.px)});if(p){if(t.dataset.pt)p.title=t.value;else p.text=t.value;save()}}});
 function fresh(a){return a.status!=='pending'&&a.seen===false}
-function updBadge(){[['aprovacao',S.appr.filter(fresh).length],['aprovacao-geral',S.apprG.filter(gfresh).length],['formularios',(S.formReplies||[]).filter(function(r){return r.seen===false}).length]].forEach(function(p){document.querySelectorAll('.nav[data-v="'+p[0]+'"]').forEach(function(b){if(p[1]&&!CP)b.setAttribute('data-n',p[1]);else b.removeAttribute('data-n')})})}
+function updBadge(){[['aprovacao',S.appr.filter(fresh).length],['aprovacao-geral',S.apprG.filter(gfresh).length+S.appr.filter(fresh).length],['formularios',(S.formReplies||[]).filter(function(r){return r.seen===false}).length]].forEach(function(p){document.querySelectorAll('.nav[data-v="'+p[0]+'"]').forEach(function(b){if(p[1]&&!CP)b.setAttribute('data-n',p[1]);else b.removeAttribute('data-n')})})}
 var ao={},ntx={},cOpen=true,af='';
 function aoOpen(a){return ao[a.id]===undefined?a.status!=='approved':ao[a.id]}
 function fname(t){return String(t||'peca').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase()||'peca'}
@@ -1160,7 +1207,7 @@ $('#mTheme').addEventListener('click',function(e){
  $('#'+id).addEventListener('change',function(){save()})});
 
 /* ===== Formulários: criar, compartilhar link e receber respostas ===== */
-var editingForm=null,frSel='all',newIds={};
+var editingForm=null,frSel='all',newIds={},fTab='form',edTab='q';
 var FTYPES=[['text','Texto curto'],['textarea','Texto longo'],['email','E-mail'],['tel','Telefone'],['number','Número'],['date','Data'],['select','Lista suspensa'],['radio','Escolha única'],['checkbox','Múltipla escolha'],['invest','Investimento (proposta)']];
 var NEEDOPT={select:1,radio:1,checkbox:1};
 function fLink(f){return location.href.split('#')[0]+'#form='+f.id}
@@ -1169,22 +1216,43 @@ function copyTxt(txt,ok){ok=ok||(/^https?:/.test(txt)?'Link copiado!':'Copiado!'
  function fb(){var i=document.createElement('textarea');i.value=txt;i.style.cssText='position:fixed;opacity:0';document.body.appendChild(i);i.select();try{document.execCommand('copy');toast(ok)}catch(e){toast('Não foi possível copiar. Selecione e copie manualmente.')}i.remove()}
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast(ok)},fb);else fb()}
 function newFormId(){return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fInTab(f){return fTab==='cli'?!!(f&&f.kind):!(f&&f.kind)}
+function rInTab(r){var f=(S.forms||[]).find(function(x){return x.id===r.formId});return f?fInTab(f):fTab==='form'}
 function formsRender(){
  if(!frSel)frSel='all';
- var fs=S.forms||[],rs=S.formReplies||[];
+ var fs=(S.forms||[]).filter(fInTab),rs=(S.formReplies||[]).filter(rInTab);
  if(frSel!=='all'&&!fs.some(function(f){return f.id===frSel}))frSel='all';
- if($('#v-formularios').classList.contains('on')){var un=rs.filter(function(r){return r.seen===false});if(un.length){un.forEach(function(r){newIds[r.id]=1;r.seen=true});save()}}
+ document.querySelectorAll('#fTabs [data-ftab]').forEach(function(b){b.classList.toggle('on',b.dataset.ftab===fTab)});
+ $('#fTabSub').textContent=fTab==='cli'?'Kickoff e onboard: crie as perguntas, compartilhe o link e salve as respostas na caixa do cliente.':'Formulários com proposta: o cliente responde, vê os planos START, MEDIUM e PREMIUM e escolhe um.';
+ var tb=fTab==='cli'?'<button class="btn" type="button" data-fkind="kickoff">+ Formulário de kickoff</button><button class="btn p" type="button" data-fkind="onboard">+ Formulário de onboard</button>':'<button class="btn p" id="formNew" type="button">+ Criar formulário</button>';if($('#fTopBtns')._h!==tb){$('#fTopBtns').innerHTML=tb;$('#fTopBtns')._h=tb}
+ qrRender();
+ if($('#v-formularios').classList.contains('on')){var un=(S.formReplies||[]).filter(function(r){return r.seen===false});if(un.length){un.forEach(function(r){newIds[r.id]=1;r.seen=true});save()}}
  $('#formStats').innerHTML='<div class="card"><div class="sub">Formulários</div><div class="met">'+fs.length+'</div></div><div class="card"><div class="sub">Respostas</div><div class="met">'+rs.length+'</div></div><div class="card"><div class="sub">Últimos 7 dias</div><div class="met">'+rs.filter(function(x){return Date.now()-Date.parse(x.date)<604800000}).length+'</div></div><div class="card"><div class="sub">Abertos</div><div class="met">'+fs.filter(function(x){return x.active!==false}).length+'</div></div>';
  $('#formList').innerHTML=fs.map(function(f){var n=rs.filter(function(x){return x.formId===f.id}).length,open=f.active!==false;
-  return '<div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><div style="min-width:0"><strong>'+esc(f.title)+'</strong> <span class="pill '+(open?'approved':'pending')+'" style="margin-left:4px">'+(open?'Aberto':'Fechado')+'</span><div class="sub">'+(f.fields||[]).length+' pergunta(s) · '+n+' resposta(s)</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn p" data-fcopy="'+f.id+'">Copiar link</button><button class="btn" data-fedit="'+f.id+'">Editar</button><button class="btn" data-fresp="'+f.id+'">Respostas</button><button class="btn d" data-fdel="'+f.id+'">Excluir</button></div></div>'}).join('')||'<p class="sub">Nenhum formulário criado. Clique em + Criar formulário.</p>';
+  return '<div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><div style="min-width:0"><strong>'+esc(f.title)+'</strong> <span class="pill '+(open?'approved':'pending')+'" style="margin-left:4px">'+(open?'Aberto':'Fechado')+'</span><div class="sub">'+(f.kind?(f.kind==='onboard'?'Onboard':'Kickoff')+' · ':(ppOn(f)?'Com proposta · ':''))+(f.fields||[]).length+' pergunta(s) · '+n+' resposta(s)</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn p" data-fcopy="'+f.id+'">Copiar link</button><button class="btn" data-fedit="'+f.id+'">Editar</button><button class="btn" data-fresp="'+f.id+'">Respostas</button><button class="btn d" data-fdel="'+f.id+'">Excluir</button></div></div>'}).join('')||'<p class="sub">'+(fTab==='cli'?'Nenhum formulário de cliente. Clique em + Formulário de kickoff ou de onboard.':'Nenhum formulário criado. Clique em + Criar formulário.')+'</p>';
  var sel=$('#frSel'),oh='<option value="all">Todos os formulários</option>'+fs.map(function(f){return '<option value="'+f.id+'"'+(frSel===f.id?' selected':'')+'>'+esc(f.title)+'</option>'}).join('');
  if(sel._h!==oh&&document.activeElement!==sel){sel.innerHTML=oh;sel._h=oh}
  var vis=rs.filter(function(r){return frSel==='all'||r.formId===frSel}).slice().reverse();
- $('#formResponses').innerHTML=vis.map(function(r){return '<div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><strong>'+esc(r.formTitle)+(r.name?' · '+esc(r.name):'')+'</strong>'+(newIds[r.id]?' <span class="pill approved" style="margin-left:4px">Nova</span>':'')+'<div class="sub">'+new Date(r.date).toLocaleString('pt-BR')+'</div><div class="note">'+(r.answers||[]).map(function(a){return '<b>'+esc(a.label)+':</b> '+esc(a.value||'—')}).join('\n')+'</div>'+respActs(r)+'</div><button class="btn d" data-rdel="'+r.id+'">Excluir</button></div>'}).join('')||'<p class="sub">Ainda não há respostas.</p>'}
+ $('#formResponses').innerHTML=vis.map(function(r){return '<div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><strong>'+esc(r.formTitle)+(r.name?' · '+esc(r.name):'')+'</strong>'+(newIds[r.id]?' <span class="pill approved" style="margin-left:4px">Nova</span>':'')+'<div class="sub">'+new Date(r.date).toLocaleString('pt-BR')+'</div>'+(r.plan?'<div style="margin-top:6px"><span class="pill approved">Plano '+esc(r.plan.name)+'</span> <b>'+pkBRL(r.plan.price)+'</b></div>':'')+'<div class="note">'+(r.answers||[]).map(function(a){return '<b>'+esc(a.label)+':</b> '+esc(a.value||'—')}).join('\n')+'</div>'+respActs(r)+'</div><button class="btn d" data-rdel="'+r.id+'">Excluir</button></div>'}).join('')||'<p class="sub">Ainda não há respostas.</p>'}
 function stackQA(ans){return (ans||[]).filter(function(a){var v=String(a.value||'').trim();return v&&v!=='—'}).map(function(a){return (a.label||'Pergunta')+'\n'+String(a.value).trim()}).join('\n\n')}
-function respActs(r){var f=(S.forms||[]).find(function(x){return x.id===r.formId}),kd=f&&f.kind,inv=(r.answers||[]).some(function(a){return a.inv&&a.pk}),nm=String(r.name||'').toLowerCase();
+function respActs(r){var f=(S.forms||[]).find(function(x){return x.id===r.formId}),kd=f&&f.kind,inv=(r.answers||[]).some(function(a){return a.inv&&a.pk}),cn=propCompany(r.answers),nm=cn.toLowerCase(),ex=S.clients.some(function(c){return c.name.toLowerCase()===nm});
  return '<div class="fb" style="margin:8px 0 0;align-items:center"><button type="button" class="btn" data-rcopy="'+esc(r.id)+'">Copiar respostas</button>'+(inv?'<button type="button" class="btn p" data-rprop="'+esc(r.id)+'">Ver proposta</button>':'')+
-  (kd?'<select data-rcsel="'+esc(r.id)+'"><option value="">Escolha o cliente…</option>'+S.clients.map(function(c){return '<option value="'+c.id+'"'+(c.name.toLowerCase()===nm?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select><button type="button" class="btn" data-rcsave="'+esc(r.id)+'">Salvar no '+(kd==='onboard'?'onboard':'kickoff')+' do cliente</button>':'')+'</div>'}
+  (kd?'<select data-rcsel="'+esc(r.id)+'">'+(ex?'':'<option value="new" selected>Novo cliente: '+esc(cn)+'</option>')+S.clients.map(function(c){return '<option value="'+c.id+'"'+(c.name.toLowerCase()===nm?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select><button type="button" class="btn p" data-rcsave="'+esc(r.id)+'">Salvar cliente</button><span class="sub">As respostas entram no '+(kd==='onboard'?'Onboard':'Kickoff')+' do cliente, em Clientes.</span>':'')+'</div>'+(kd?'':respWaHtml(r))}
+/* Respostas rápidas por plano: S.crm.tpls[].plan ('' = todos os planos) */
+var respTpl={};
+function respTpls(r){var pn=String((r.plan&&r.plan.name)||'').toUpperCase();return S.crm.tpls.filter(function(t){return !t.plan||(pn&&String(t.plan).toUpperCase()===pn)})}
+function respMsg(r){var T=respTpls(r),t=T.find(function(x){return x.id===respTpl[r.id]})||T.find(function(x){return x.plan})||T[0];if(!t)return {T:T,t:null,txt:''};
+ var m=crVars(crFromReply(r));if(r.plan){m.plano=r.plan.name;m.valor=pkBRL(r.plan.price)}return {T:T,t:t,txt:crFill(t.text,m)}}
+function respWaUrl(r,txt){var u=crWa(crPhoneOf(r.answers||[]));return u?u+'?text='+encodeURIComponent(txt):''}
+function respWaHtml(r){var M=respMsg(r),u=respWaUrl(r,M.txt),id=esc(r.id);
+ return '<div class="shl" style="margin-top:10px"><div class="tgl">Resposta rápida'+(r.plan?' · plano '+esc(r.plan.name):'')+'</div><div class="fb" style="margin:0;align-items:center">'+(M.T.length?'<select data-rwt="'+id+'">'+M.T.map(function(t){return '<option value="'+esc(t.id)+'"'+(M.t&&t.id===M.t.id?' selected':'')+'>'+esc(t.name||'Sem nome')+(t.plan?' ('+esc(t.plan)+')':'')+'</option>'}).join('')+'</select>':'<span class="sub">Crie mensagens em “Respostas rápidas por plano”, abaixo.</span>')+
+  '<a class="btn wa" data-rwa="'+id+'" target="_blank" rel="noopener"'+(u?' href="'+esc(u)+'"':' aria-disabled="true"')+'>Chamar no WhatsApp</a>'+(u?'':'<span class="sub">Sem telefone na resposta.</span>')+'</div>'+(M.txt?'<div class="note" data-rwp="'+id+'">'+esc(M.txt)+'</div>':'')+'</div>'}
+function qrRender(){var B=$('#qrBox');if(!B)return;B.style.display=fTab==='form'?'':'none';if(fTab!=='form')return;var a=document.activeElement;if(a&&B.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;
+ var pn=PK_N.slice();(S.forms||[]).forEach(function(f){ppPlans(f).forEach(function(p){var n=String(p.name).toUpperCase();if(pn.indexOf(n)<0)pn.push(n)})});
+ var vars=crVarList().concat(['plano','valor']);
+ B.innerHTML='<h3>Respostas rápidas por plano</h3><div class="sub" style="margin-bottom:12px">Mensagens prontas para o WhatsApp. Escolha para qual plano cada uma serve; nas respostas, aparecem as do plano escolhido pelo cliente e as de “Todos os planos”. Clique numa variável para inserir no texto.</div>'+
+  (S.crm.tpls.map(function(t){var id=esc(t.id);return '<div class="fld"><div class="fldh"><input data-qtn="'+id+'" value="'+esc(t.name||'')+'" placeholder="Nome da mensagem"><select data-qtp="'+id+'"><option value="">Todos os planos</option>'+pn.map(function(n){return '<option'+(String(t.plan||'').toUpperCase()===n?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select><button type="button" class="btn d" data-qtdel="'+id+'">Apagar</button></div><textarea data-qtt="'+id+'" rows="3" style="margin-top:8px">'+esc(t.text||'')+'</textarea><div class="tfb" style="margin-top:8px">'+vars.map(function(k){return '<button type="button" class="vchip" data-qtchip="'+esc(k)+'" data-qtfor="'+id+'">{'+esc(k)+'}</button>'}).join('')+'</div></div>'}).join('')||'<p class="sub">Nenhuma mensagem pronta.</p>')+
+  '<button type="button" class="btn" data-qtadd>+ Mensagem</button>'}
 function invEdHtml(q,i){var pk=q.pk=q.pk||pkDef();
  return '<label style="margin-top:8px">Pergunta dos serviços<input data-fsl="'+i+'" value="'+esc(q.slabel||'Quais serviços você quer?')+'"></label><div class="sub" style="margin:8px 0">A pessoa informa quanto quer investir e marca os serviços (a lista junta os serviços dos 3 pacotes). A proposta usa o pacote mais completo que cabe no valor informado.</div>'+
   pk.map(function(p,k){return '<div class="shl" style="margin:8px 0 0"><input data-fpn="'+i+'|'+k+'" value="'+esc(p.name||PK_N[k])+'" style="width:100%;font-weight:800"><label style="margin-top:8px">O que vem (um serviço por linha)<textarea data-fps="'+i+'|'+k+'" rows="4" placeholder="12 posts por mês&#10;Stories diários">'+esc(p.sv||'')+'</textarea></label><label style="margin-top:8px">Valor (R$)<input data-fpp="'+i+'|'+k+'" inputmode="decimal" value="'+esc(p.price||'')+'" placeholder="1.200,00"></label></div>'}).join('')+
@@ -1206,18 +1274,26 @@ function formEditorRender(){
  f.fields=f.fields||[];var saved=S.forms.some(function(x){return x.id===f.id}),lk=fLink(f);
  var share=saved?'<div class="shl"><div class="tgl">Link para compartilhar</div><div class="fb" style="margin:0"><input id="fLinkIn" readonly value="'+esc(lk)+'" style="flex:1;min-width:220px"><button type="button" class="btn p" data-fcopy="'+f.id+'">Copiar link</button><a class="btn" href="'+esc(lk)+'" target="_blank" rel="noopener">Abrir</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent((f.title||'Formulário')+' '+lk)+'">WhatsApp</a></div>'+(location.protocol==='file:'?'<div class="er" style="color:#d97706">Este arquivo está aberto no seu computador. Para outras pessoas abrirem o link, o painel precisa estar hospedado (por exemplo, no Netlify).</div>':'')+(f.active===false?'<div class="sub" style="margin-top:6px">O formulário está fechado: quem abrir o link verá que ele não recebe respostas.</div>':'')+'</div>':'<div class="note">Clique em <b>Salvar</b> para gerar o link de compartilhamento.</div>';
  var fields=f.fields.map(function(q,i){
-  return '<div class="fld"><div class="fldh"><span class="fno">'+(i+1)+'</span><input data-fq="'+i+'" value="'+esc(q.label)+'" placeholder="Digite a pergunta"><select data-ft="'+i+'">'+FTYPES.map(function(t){return '<option value="'+t[0]+'"'+(q.type===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select></div>'+(NEEDOPT[q.type]?'<label>Opções (uma por linha)<textarea data-fo="'+i+'" rows="3" placeholder="Opção 1&#10;Opção 2">'+esc((q.options||[]).join('\n'))+'</textarea></label>':'')+(q.type==='invest'?invEdHtml(q,i):'')+'<div class="fldf"><label class="inl"><input type="checkbox" data-fr="'+i+'"'+(q.required?' checked':'')+'> Obrigatória</label><span class="qb"><button type="button" data-fup="'+i+'"'+(i===0?' disabled':'')+'>↑</button><button type="button" data-fdn="'+i+'"'+(i===f.fields.length-1?' disabled':'')+'>↓</button><button type="button" data-fdup="'+i+'">Duplicar</button><button type="button" data-fqdel="'+i+'" style="color:#dc2626">Remover</button></span></div></div>'}).join('')||'<p class="sub">Nenhuma pergunta ainda. Clique em + Pergunta.</p>';
- $('#formEditor').innerHTML=share+
-  '<label style="margin-top:14px">Título do formulário<input id="feTitle" value="'+esc(f.title)+'"></label>'+
-  '<label style="margin-top:10px">Descrição (aparece no topo)<textarea id="feDesc" rows="2">'+esc(f.desc||'')+'</textarea></label>'+
+  return '<div class="fld"><div class="fldh"><span class="fno">'+(i+1)+'</span><input data-fq="'+i+'" value="'+esc(q.label)+'" placeholder="Digite a pergunta"><select data-ft="'+i+'">'+FTYPES.filter(function(t){return t[0]!=='invest'||q.type==='invest'}).map(function(t){return '<option value="'+t[0]+'"'+(q.type===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select></div>'+(NEEDOPT[q.type]?'<label>Opções (uma por linha)<textarea data-fo="'+i+'" rows="3" placeholder="Opção 1&#10;Opção 2">'+esc((q.options||[]).join('\n'))+'</textarea></label>':'')+(q.type==='invest'?invEdHtml(q,i):'')+'<div class="fldf"><label class="inl"><input type="checkbox" data-fr="'+i+'"'+(q.required?' checked':'')+'> Obrigatória</label><span class="qb"><button type="button" data-fup="'+i+'"'+(i===0?' disabled':'')+'>↑</button><button type="button" data-fdn="'+i+'"'+(i===f.fields.length-1?' disabled':'')+'>↓</button><button type="button" data-fdup="'+i+'">Duplicar</button><button type="button" data-fqdel="'+i+'" style="color:#dc2626">Remover</button></span></div></div>'}).join('')||'<p class="sub">Nenhuma pergunta ainda. Clique em + Pergunta.</p>';
+ if(!f.kind&&!f.prop)f.prop={on:false,g1:'#7c3aed',g2:'#c026d3',pk:pkDef()};if(f.kind)edTab='q';
+ var tabs=f.kind?'<label style="margin-top:10px">Tipo de formulário de cliente<select id="feKind"><option value="kickoff"'+(f.kind==='kickoff'?' selected':'')+'>Kickoff</option><option value="onboard"'+(f.kind==='onboard'?' selected':'')+'>Onboard</option></select></label>':
+  '<div class="seg" style="display:inline-flex;margin-top:16px"><button type="button" data-edtab="q" class="'+(edTab==='q'?'on':'')+'">Perguntas</button><button type="button" data-edtab="p" class="'+(edTab==='p'?'on':'')+'">Proposta'+(f.prop.on?' ✓':'')+'</button></div>';
+ var head=share+'<label style="margin-top:14px">Título do formulário<input id="feTitle" value="'+esc(f.title)+'"></label>'+
+  '<label style="margin-top:10px">Descrição (aparece no topo)<textarea id="feDesc" rows="2">'+esc(f.desc||'')+'</textarea></label>'+tabs;
+ var foot='<div class="act"><button type="button" class="btn" id="fCancel">Fechar editor</button><div><button type="button" class="btn" id="fTest">Pré-visualizar</button><button type="button" class="btn p" id="fSave">Salvar</button></div></div><div id="fPreviewArea"></div>';
+ if(!f.kind&&edTab==='p'){var pr=f.prop;pr.pk=pr.pk||pkDef();
+  $('#formEditor').innerHTML=head+'<div style="margin-top:14px"><label class="inl" style="color:var(--text);font-size:14px"><input type="checkbox" id="fePOn"'+(pr.on?' checked':'')+'> Ao clicar em enviar, mostrar a proposta: o cliente escolhe START, MEDIUM ou PREMIUM e só então a resposta é salva</label>'+
+   '<div class="tgl" style="margin-top:14px">Degradê do formulário e da proposta</div><div class="fg"><label>Cor 1<input type="color" id="feG1" value="'+esc(pr.g1||'#7c3aed')+'" style="padding:2px;width:100%;height:46px"></label><label>Cor 2<input type="color" id="feG2" value="'+esc(pr.g2||'#c026d3')+'" style="padding:2px;width:100%;height:46px"></label></div><div class="gprev" id="feGP" style="background:'+ppGrad(f)+'"></div>'+
+   '<div class="tgl" style="margin-top:16px">Planos (serviços e valor de cada um)</div>'+pr.pk.map(function(p,k){return '<div class="shl" style="margin:8px 0 0"><input data-ppn="'+k+'" value="'+esc(p.name||PK_N[k])+'" style="width:100%;font-weight:800"><label style="margin-top:8px">Serviços (um por linha)<textarea data-pps="'+k+'" rows="4" placeholder="12 posts por mês&#10;Stories diários">'+esc(p.sv||'')+'</textarea></label><label style="margin-top:8px">Valor (R$)<input data-ppp="'+k+'" inputmode="decimal" value="'+esc(p.price||'')+'" placeholder="1.200,00"></label></div>'}).join('')+
+   '<div class="sub" style="margin-top:10px">O topo da proposta mostra o nome que a pessoa escreveu no formulário (pergunta “Nome”) e a empresa, se houver uma pergunta “Empresa”.</div></div>'+foot;return}
+ $('#formEditor').innerHTML=head+
   '<div class="tgl" style="margin:16px 0 8px">Perguntas</div>'+fields+
   '<button type="button" class="btn" id="fAddField" style="margin-top:2px">+ Pergunta</button>'+
   '<div class="tgl" style="margin:18px 0 8px">Ao enviar</div>'+
   '<label>Mensagem de agradecimento<textarea id="feThanks" rows="2" placeholder="Obrigado! Sua resposta foi enviada.">'+esc(f.thanks||'')+'</textarea></label>'+
   '<label style="margin-top:10px">Texto do botão<input id="feBtn" value="'+esc(f.btn||'')+'" placeholder="Enviar"></label>'+
-  '<label class="inl" style="margin-top:12px"><input type="checkbox" id="feActive"'+(f.active!==false?' checked':'')+'> Aceitando respostas</label>'+
-  '<div class="act"><button type="button" class="btn" id="fCancel">Fechar editor</button><div><button type="button" class="btn" id="fTest">Pré-visualizar</button><button type="button" class="btn p" id="fSave">Salvar</button></div></div><div id="fPreviewArea"></div>'}
-function formPreview(){var f=editingForm;if(!f)return;$('#fPreviewArea').innerHTML='<div class="pfprev"><div class="tgl">Pré-visualização — nada é enviado</div>'+formHtml(f)+'</div>'}
+  '<label class="inl" style="margin-top:12px"><input type="checkbox" id="feActive"'+(f.active!==false?' checked':'')+'> Aceitando respostas</label>'+foot}
+function formPreview(k){var f=editingForm;if(!f)return;$('#fPreviewArea').innerHTML='<div class="pfprev"><div class="tgl">Pré-visualização — nada é enviado</div>'+formHtml(f)+'</div>'+(ppOn(f)?'<div class="pfprev"><div class="tgl">Tela da proposta (aparece depois que a pessoa clica em enviar)</div><div style="background:'+ppGrad(f)+';--ppg:'+ppGrad(f)+';padding:16px;border-radius:18px">'+ppCard(f,'Nome do cliente','Empresa do cliente',k==null?null:k)+'</div></div>':'')}
 function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;v=v.replace(/"/g,'""');return /[;"\n\r]/.test(v)?'"'+v+'"':v}
 function exportCsv(){
  var rs=(S.formReplies||[]).filter(function(r){return frSel==='all'||r.formId===frSel});
@@ -1228,17 +1304,33 @@ function exportCsv(){
  rs.slice().sort(function(a,b){return Date.parse(a.date)-Date.parse(b.date)}).forEach(function(r){var m={};(r.answers||[]).forEach(function(a){m[a.label]=a.value});lines.push([new Date(r.date).toLocaleString('pt-BR')].concat(all?[r.formTitle]:[]).concat(labels.map(function(l){return m[l]||''})).map(csvCell).join(';'))});
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='respostas-formularios.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function fSync(){var f=editingForm;if(!f)return;var g=function(id){return $(id)};
- if(g('#feTitle'))f.title=g('#feTitle').value;if(g('#feDesc'))f.desc=g('#feDesc').value;if(g('#feThanks'))f.thanks=g('#feThanks').value;if(g('#feBtn'))f.btn=g('#feBtn').value.trim();if(g('#feActive'))f.active=g('#feActive').checked}
+ if(g('#feTitle'))f.title=g('#feTitle').value;if(g('#feDesc'))f.desc=g('#feDesc').value;if(g('#feThanks'))f.thanks=g('#feThanks').value;if(g('#feBtn'))f.btn=g('#feBtn').value.trim();if(g('#feActive'))f.active=g('#feActive').checked;if(g('#feKind'))f.kind=g('#feKind').value}
+/* Proposta (editor), respostas rápidas e WhatsApp das respostas */
+$('#v-formularios').addEventListener('input',function(e){var t=e.target,d=t.dataset,f=editingForm;
+ if(d.qtn!==undefined||d.qtt!==undefined){var tp=S.crm.tpls.find(function(x){return x.id===(d.qtn||d.qtt)});if(tp){if(d.qtn!==undefined)tp.name=t.value;else tp.text=t.value;save()}return}
+ if(!f||!f.prop)return;
+ if(t.id==='feG1'||t.id==='feG2'){f.prop[t.id==='feG1'?'g1':'g2']=t.value;var gp=$('#feGP');if(gp)gp.style.background=ppGrad(f);return}
+ if(d.ppn!==undefined||d.pps!==undefined||d.ppp!==undefined){var k=+(d.ppn||d.pps||d.ppp),p=f.prop.pk[k];if(!p)return;if(d.ppn!==undefined)p.name=t.value;else if(d.pps!==undefined)p.sv=t.value;else p.price=t.value}});
+$('#v-formularios').addEventListener('change',function(e){var t=e.target,d=t.dataset;
+ if(d.qtp!==undefined){var tp=S.crm.tpls.find(function(x){return x.id===d.qtp});if(tp){tp.plan=t.value;save();formsRender()}return}
+ if(d.rwt!==undefined){respTpl[d.rwt]=t.value;var r=(S.formReplies||[]).find(function(x){return x.id===d.rwt});if(!r)return;var M=respMsg(r),u=respWaUrl(r,M.txt),p=$('#formResponses [data-rwp="'+d.rwt+'"]'),a=$('#formResponses [data-rwa="'+d.rwt+'"]');if(p)p.textContent=M.txt;if(a&&u)a.href=u;return}
+ if(t.id==='fePOn'&&editingForm&&editingForm.prop){editingForm.prop.on=t.checked;return}});
 $('#v-formularios').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
- if(b.id==='formNew'){editingForm={id:newFormId(),title:'Novo formulário',desc:'',fields:[{label:'Nome',type:'text',required:true,options:[]},{label:'Mensagem',type:'textarea',required:false,options:[]}],thanks:'',btn:'',active:true};formEditorRender();$('#formEditor').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.id==='formNew'){edTab='q';editingForm={id:newFormId(),title:'Novo formulário',desc:'',fields:[{label:'Nome',type:'text',required:true,options:[]},{label:'Mensagem',type:'textarea',required:false,options:[]}],thanks:'',btn:'',active:true};formEditorRender();$('#formEditor').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(d.fcopy){var ff=S.forms.find(function(x){return x.id===d.fcopy});if(ff)copyTxt(fLink(ff));return}
- if(d.fedit){var o=S.forms.find(function(x){return x.id===d.fedit});if(o){editingForm=JSON.parse(JSON.stringify(o));formEditorRender();$('#formEditor').scrollIntoView({behavior:'smooth',block:'start'})}return}
+ if(d.fedit){var o=S.forms.find(function(x){return x.id===d.fedit});if(o){edTab='q';editingForm=JSON.parse(JSON.stringify(o));formEditorRender();$('#formEditor').scrollIntoView({behavior:'smooth',block:'start'})}return}
+ if(d.ftab){fSync();fTab=d.ftab;frSel='all';if(editingForm&&!fInTab(editingForm))editingForm=null;formsRender();formEditorRender();return}
+ if(d.edtab){fSync();edTab=d.edtab;formEditorRender();return}
+ if(d.ppk!==undefined&&b.closest('#fPreviewArea')){formPreview(+d.ppk);return}
+ if(d.qtadd!==undefined){var nt={id:crId('t'),name:'Nova mensagem',plan:'',text:'Oi {primeiro_nome}, '};S.crm.tpls.push(nt);save();qrRender();var qa=$('#qrBox [data-qtt="'+nt.id+'"]');if(qa){qa.focus();qa.setSelectionRange(qa.value.length,qa.value.length)}return}
+ if(d.qtdel){var qt=S.crm.tpls.find(function(t){return t.id===d.qtdel});if(qt&&confirm('Apagar a mensagem "'+(qt.name||'')+'"?')){S.crm.tpls=S.crm.tpls.filter(function(t){return t!==qt});save();qrRender();formsRender()}return}
+ if(d.qtchip){var qx=$('#qrBox [data-qtt="'+d.qtfor+'"]'),qtt=S.crm.tpls.find(function(t){return t.id===d.qtfor});if(!qx||!qtt)return;var s0=qx.selectionStart==null?qx.value.length:qx.selectionStart,s1=qx.selectionEnd==null?s0:qx.selectionEnd,ins='{'+d.qtchip+'}';qx.value=qx.value.slice(0,s0)+ins+qx.value.slice(s1);qtt.text=qx.value;save();qx.focus();qx.setSelectionRange(s0+ins.length,s0+ins.length);return}
  if(d.fkind){var kk=d.fkind,qs=kk==='onboard'?S.crm.oq:S.crm.kq;editingForm={id:newFormId(),kind:kk,title:kk==='onboard'?'Onboard':'Kickoff',desc:'',fields:[{label:'Nome',type:'text',required:true,options:[]},{label:'Empresa',type:'text',required:false,options:[]}].concat(qs.map(function(q){return {label:q.q,type:'textarea',required:false,options:[]}})),thanks:'',btn:'',active:true};formEditorRender();$('#formEditor').scrollIntoView({behavior:'smooth',block:'start'});toast('As perguntas vêm da lista de '+kk+' do Ciclo do cliente. Ajuste e clique em Salvar.');return}
  if(d.rcopy){var rc=S.formReplies.find(function(x){return x.id===d.rcopy});if(rc)copyTxt(stackQA(rc.answers));return}
  if(d.rprop)return propOpen(d.rprop);
  if(d.rcsave){var rr=S.formReplies.find(function(x){return x.id===d.rcsave}),sl=$('#formResponses [data-rcsel="'+d.rcsave+'"]'),cc=sl&&S.clients.find(function(c){return String(c.id)===sl.value}),ff=rr&&(S.forms||[]).find(function(x){return x.id===rr.formId});
-  if(!rr)return;if(!cc){toast('Escolha o cliente.');return}var key=ff&&ff.kind==='onboard'?'onboard':'kickoff';cliAppend(cc,key,stackQA(rr.answers));save();render();toast('Respostas salvas no '+key+' de '+cc.name+'.');return}
+  if(!rr)return;if(sl&&sl.value==='new')cc=cliGet(propCompany(rr.answers));if(!cc){toast('Escolha o cliente.');return}cliOpen[cc.id]=true;var key=ff&&ff.kind==='onboard'?'onboard':'kickoff';cliAppend(cc,key,stackQA(rr.answers));save();render();toast('Respostas salvas no '+key+' de '+cc.name+'.');return}
  if(d.fresp){frSel=d.fresp;formsRender();$('#formResponses').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(d.fdel){if(confirm('Excluir este formulário? O link deixa de funcionar. As respostas já recebidas continuam guardadas.')){S.forms=S.forms.filter(function(x){return x.id!==d.fdel});if(editingForm&&editingForm.id===d.fdel)editingForm=null;save();formsRender();formEditorRender()}return}
  if(d.rdel){if(confirm('Excluir esta resposta?')){S.formReplies=S.formReplies.filter(function(x){return x.id!==d.rdel});S.formRepliesDel=(S.formRepliesDel||[]).concat(d.rdel).slice(-500);save();formsRender()}return}
@@ -1254,6 +1346,8 @@ $('#v-formularios').addEventListener('click',function(e){
   if(bad){toast('Adicione as opções da pergunta “'+(bad.label||'sem título')+'”.');return}
   var badI=editingForm.fields.filter(function(q){return q.type==='invest'&&!pkList(q.pk).some(function(p){return p.sv.length&&!isNaN(p.price)})})[0];
   if(badI){toast('No Investimento, preencha os serviços e o valor de pelo menos um pacote.');return}
+  if(!editingForm.kind&&editingForm.prop&&editingForm.prop.on&&!ppPlans(editingForm).some(function(p){return p.sv.length&&!isNaN(p.price)})){edTab='p';formEditorRender();toast('Na aba Proposta, preencha os serviços e o valor de pelo menos um plano.');return}
+  if(editingForm.kind)delete editingForm.prop;
   var ix=S.forms.findIndex(function(x){return x.id===editingForm.id}),cp=JSON.parse(JSON.stringify(editingForm));if(ix<0)S.forms.push(cp);else S.forms[ix]=cp;
   save();formsRender();formEditorRender();toast('Formulário salvo — o link está pronto.');return}
  if(b.id==='fCancel'){editingForm=null;formEditorRender();return}});
@@ -1496,12 +1590,18 @@ function rotRender(force){var box=$('#roList');if(!box)return;var t=iso(T0()),R=
  var vis=R.filter(function(r){return roF==='todas'||r.date<=t}),cl=[];vis.forEach(function(r){if(cl.indexOf(r.client)<0)cl.push(r.client)});cl.sort(function(x,y){return String(x).localeCompare(String(y),'pt-BR')});
  box.innerHTML=cl.map(function(c){var L=vis.filter(function(r){return r.client===c}).sort(function(x,y){return String(x.date).localeCompare(String(y.date))});
   return '<div class="card" style="margin-bottom:14px"><h3>'+esc(c||'Sem cliente')+' <span class="cnt" style="font-size:12px">'+L.length+'</span></h3>'+L.map(function(r){var l=roLbl(r.date),id=esc(r.id),hs=(r.hist||[]).slice(-7);
-   return '<div class="row" style="flex-wrap:wrap"><div style="min-width:0;flex:1 1 220px"><strong>'+esc(r.title)+'</strong><div class="sub">'+esc(r.freq)+' · <span class="'+l[1]+'">'+l[0]+'</span>'+(hs.length?' · <span title="Últimas marcações">'+hs.map(function(h){return '<span style="color:'+(h.ok?'#16a34a':'#dc2626')+'">●</span>'}).join('')+'</span>':'')+'</div></div><div class="qb" style="flex-wrap:wrap;align-items:center"><button type="button" data-rook="'+id+'" style="color:#16a34a">✓ Feito</button><button type="button" data-rono="'+id+'" style="color:#dc2626">✗ Não feito</button><input type="date" data-rodt="'+id+'" value="'+esc(r.date||'')+'" title="Mudar a próxima data" style="padding:4px 8px"><button type="button" data-rodel="'+id+'">Remover</button></div></div>'}).join('')+'</div>'}).join('')||
+   return '<div class="row" style="flex-wrap:wrap"><div style="min-width:0;flex:1 1 220px"><strong>'+esc(r.title)+'</strong><div class="sub">'+esc(rotFreq(r))+' · <span class="'+l[1]+'">'+l[0]+'</span>'+(hs.length?' · <span title="Últimas marcações">'+hs.map(function(h){return '<span style="color:'+(h.ok?'#16a34a':'#dc2626')+'">●</span>'}).join('')+'</span>':'')+'</div></div><div class="qb" style="flex-wrap:wrap;align-items:center"><button type="button" data-rook="'+id+'" style="color:#16a34a">✓ Feito</button><button type="button" data-rono="'+id+'" style="color:#dc2626">✗ Não feito</button><input type="date" data-rodt="'+id+'" value="'+esc(r.date||'')+'" title="Mudar a próxima data" style="padding:4px 8px"><button type="button" data-rodel="'+id+'">Remover</button></div></div>'}).join('')+'</div>'}).join('')||
   '<div class="card"><p class="sub" style="margin:0">'+(roF==='hoje'&&R.length?'Nada pendente para hoje.':'Nenhuma rotina ainda. Crie na caixa acima.')+'</p></div>'}
+var WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function rotNext(r,s){if(r.freq==='Dias da semana'&&r.days&&r.days.length){var d=P(s);for(var i=0;i<8;i++){d.setDate(d.getDate()+1);if(r.days.indexOf(d.getDay())>=0)return iso(d)}}return nextD(s,r.freq==='Dias da semana'?'Diária':r.freq)}
+function rotFreq(r){return r.freq==='Dias da semana'&&r.days&&r.days.length?[1,2,3,4,5,6,0].filter(function(d){return r.days.indexOf(d)>=0}).map(function(d){return WD[d]}).join(', '):r.freq}
 function rotMark(id,ok){var r=(S.rot||[]).find(function(x){return x.id===id});if(!r)return;var t=iso(T0());r.hist=(r.hist||[]).concat({d:r.date,at:t,ok:ok}).slice(-60);
- var nd=nextD(r.date||t,r.freq),g=0;while(nd<t&&g++<400)nd=nextD(nd,r.freq);r.date=nd;save();rotRender(true);toast((ok?'Feito':'Não feito')+' · próxima: '+fmt(nd))}
+ var nd=rotNext(r,r.date||t),g=0;while(nd<t&&g++<400)nd=rotNext(r,nd);r.date=nd;save();rotRender(true);toast((ok?'Feito':'Não feito')+' · próxima: '+fmt(nd))}
+$('#roQ').addEventListener('change',function(){$('#roW').style.display=this.value==='Dias da semana'?'flex':'none'});
 $('#roF').addEventListener('submit',function(e){e.preventDefault();var c=$('#roC').value.trim(),tt=$('#roT').value.trim();if(!c||!tt)return;
- S.rot.push({id:crId('ro'),client:c,title:tt,freq:$('#roQ').value,date:$('#roD').value||iso(T0()),hist:[]});$('#roT').value='';save();render();rotRender(true);toast('Rotina criada.')});
+ var fq=$('#roQ').value,dd=$('#roD').value||iso(T0()),it={id:crId('ro'),client:c,title:tt,freq:fq,date:dd,hist:[]};
+ if(fq==='Dias da semana'){it.days=[].map.call(document.querySelectorAll('#roW input:checked'),function(x){return +x.value});if(!it.days.length){toast('Marque pelo menos um dia da semana.');return}if(it.days.indexOf(P(dd).getDay())<0)it.date=rotNext(it,dd)}
+ S.rot.push(it);$('#roT').value='';save();render();rotRender(true);toast('Rotina criada.')});
 $('#v-rotina').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
  if(d.rof){roF=d.rof;return rotRender(true)}
  if(d.rook)return rotMark(d.rook,true);
@@ -1513,14 +1613,19 @@ $('#v-rotina').addEventListener('change',function(e){var t=e.target;if(t.dataset
 var cliOpen={};
 function cliAppend(c,key,txt){txt=String(txt||'').trim();if(!txt)return;var cur=String(c[key]||'').replace(/\s+$/,'');c[key]=(cur.trim()?cur+'\n\n':'')+txt}
 function cliGet(nm){var c=S.clients.find(function(x){return x.name.toLowerCase()===nm.toLowerCase()});if(c)return c;var lg=autoLogin(nm)||'gg_cliente',b=lg,i=2;while(lg===S.admin.login||S.clients.some(function(x){return x.login===lg}))lg=b+(i++);c={id:S.n++,name:nm,login:lg,pass:''};S.clients.push(c);return c}
-function cliRender(force){var L=$('#clist');if(!L)return;var a=document.activeElement;if(!force&&a&&L.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;
- L.innerHTML=S.clients.map(function(c){var n=S.tasks.filter(function(t){return t.client===c.name}).length,o=!!cliOpen[c.id],hk=String(c.kickoff||'').trim(),hb=String(c.onboard||'').trim();
-  return '<div class="row" style="flex-direction:column;align-items:stretch;gap:0"><div style="display:flex;align-items:center;gap:10px"><button type="button" class="ahd" data-cxo="'+c.id+'" aria-expanded="'+o+'"><span class="ahl"><strong>'+esc(c.name)+'</strong><span class="sub">Login: '+esc(c.login)+' · '+(c.pass?'senha definida':'sem senha')+' · '+n+' demanda(s) · Kickoff '+(hk?'✓':'—')+' · Onboard '+(hb?'✓':'—')+'</span></span><span class="chev">'+(o?'▲':'▼')+'</span></button><button class="ghost" style="display:inline-flex" data-ec="'+c.id+'">Gerir acesso</button></div>'+
-   (o?'<div class="abody"><label>Kickoff<textarea data-cxk="'+c.id+'" rows="8">'+esc(c.kickoff||'')+'</textarea></label><label style="margin-top:10px">Onboard<textarea data-cxb="'+c.id+'" rows="8">'+esc(c.onboard||'')+'</textarea></label><div class="fb" style="margin:8px 0 0;align-items:center"><button type="button" class="btn" data-cxc="kickoff|'+c.id+'">Copiar kickoff</button><button type="button" class="btn" data-cxc="onboard|'+c.id+'">Copiar onboard</button><span class="sub">As alterações são salvas automaticamente.</span></div></div>':'')+'</div>'}).join('')||'<div class="sub">Nenhum cliente cadastrado. Use a caixa acima ou + Novo cliente.</div>'}
+function svRender(force){var L=$('#svList'),a=document.activeElement;if(!L||(!force&&a&&L.contains(a)&&a.tagName==='INPUT'))return;
+ L.innerHTML=S.svcs.map(function(s){return '<div class="crq"><input data-svn="'+esc(s.id)+'" value="'+esc(s.name)+'"><button type="button" class="btn d" data-svdel="'+esc(s.id)+'">Remover</button></div>'}).join('')||'<p class="sub">Nenhum serviço cadastrado.</p>'}
+function cliRender(force){svRender(force);var L=$('#clist');if(!L)return;var a=document.activeElement;if(!force&&a&&L.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox')return;
+ L.innerHTML=S.clients.map(function(c){var n=S.tasks.filter(function(t){return t.client===c.name}).length,o=!!cliOpen[c.id],hk=String(c.kickoff||'').trim(),hb=String(c.onboard||'').trim(),cs=(c.svcs||[]).map(function(i){var s=S.svcs.find(function(x){return x.id===i});return s&&s.name}).filter(Boolean);
+  return '<div class="row" style="flex-direction:column;align-items:stretch;gap:0"><div style="display:flex;align-items:center;gap:10px"><button type="button" class="ahd" data-cxo="'+c.id+'" aria-expanded="'+o+'"><span class="ahl"><strong>'+esc(c.name)+'</strong><span class="sub">'+(cs.length?esc(cs.join(' · ')):'Nenhum serviço marcado')+'</span><span class="sub">Login: '+esc(c.login)+' · '+(c.pass?'senha definida':'sem senha')+' · '+n+' demanda(s) · Kickoff '+(hk?'✓':'—')+' · Onboard '+(hb?'✓':'—')+'</span></span><span class="chev">'+(o?'▲':'▼')+'</span></button><button class="ghost" style="display:inline-flex" data-ec="'+c.id+'">Gerir acesso</button></div>'+
+   (o?'<div class="abody"><div class="tgl">Serviços que fazemos para este cliente</div><div class="tfb" style="margin-bottom:12px">'+(S.svcs.map(function(s){return '<label class="inl" style="color:var(--text);font-size:14px;margin-right:10px"><input type="checkbox" data-cxs="'+c.id+'|'+esc(s.id)+'"'+((c.svcs||[]).indexOf(s.id)>=0?' checked':'')+'> '+esc(s.name)+'</label>'}).join('')||'<span class="sub">Cadastre os serviços na caixa “Serviços que fazemos”.</span>')+'</div><label>Kickoff<textarea data-cxk="'+c.id+'" rows="8">'+esc(c.kickoff||'')+'</textarea></label><label style="margin-top:10px">Onboard<textarea data-cxb="'+c.id+'" rows="8">'+esc(c.onboard||'')+'</textarea></label><div class="fb" style="margin:8px 0 0;align-items:center"><button type="button" class="btn" data-cxc="kickoff|'+c.id+'">Copiar kickoff</button><button type="button" class="btn" data-cxc="onboard|'+c.id+'">Copiar onboard</button><span class="sub">As alterações são salvas automaticamente.</span></div></div>':'')+'</div>'}).join('')||'<div class="sub">Nenhum cliente cadastrado. Use a caixa acima ou + Novo cliente.</div>'}
 $('#v-clientes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
  if(d.cxo){cliOpen[d.cxo]=!cliOpen[d.cxo];return cliRender(true)}
  if(d.cxc){var p=d.cxc.split('|'),c=S.clients.find(function(x){return String(x.id)===p[1]});if(c){var tx=String(c[p[0]]||'').trim();if(tx)copyTxt(tx);else toast('Está vazio.')}}});
-$('#v-clientes').addEventListener('input',function(e){var t=e.target,d=t.dataset,id=d.cxk||d.cxb;if(!id)return;var c=S.clients.find(function(x){return String(x.id)===id});if(!c)return;c[d.cxk?'kickoff':'onboard']=t.value;save()});
+$('#v-clientes').addEventListener('change',function(e){var t=e.target,d=t.dataset;if(!d.cxs)return;var p=d.cxs.split('|'),c=S.clients.find(function(x){return String(x.id)===p[0]});if(!c)return;c.svcs=(c.svcs||[]).filter(function(i){return i!==p[1]});if(t.checked)c.svcs.push(p[1]);save();cliRender(true)});
+$('#svF').addEventListener('submit',function(e){e.preventDefault();var n=$('#svN').value.trim();if(!n)return;if(S.svcs.some(function(s){return s.name.toLowerCase()===n.toLowerCase()})){toast('Esse serviço já existe.');return}S.svcs.push({id:crId('sv'),name:n});$('#svN').value='';save();cliRender(true)});
+$('#v-clientes').addEventListener('click',function(e){var b=e.target.closest('[data-svdel]');if(!b)return;var s=S.svcs.find(function(x){return x.id===b.dataset.svdel});if(!s||!confirm('Remover o serviço "'+s.name+'"? Ele sai de todos os clientes.'))return;S.svcs=S.svcs.filter(function(x){return x!==s});S.clients.forEach(function(c){if(c.svcs)c.svcs=c.svcs.filter(function(i){return i!==s.id})});save();cliRender(true)});
+$('#v-clientes').addEventListener('input',function(e){var t=e.target,d=t.dataset;if(d.svn){var s=S.svcs.find(function(x){return x.id===d.svn});if(s&&t.value.trim()){s.name=t.value.trim();save()}return}var id=d.cxk||d.cxb;if(!id)return;var c=S.clients.find(function(x){return String(x.id)===id});if(!c)return;c[d.cxk?'kickoff':'onboard']=t.value;save()});
 $('#cxF').addEventListener('submit',function(e){e.preventDefault();var nm=$('#cxN').value.trim(),k=$('#cxK').value,bo=$('#cxB').value;if(!nm)return;if(!k.trim()&&!bo.trim()){toast('Escreva o kickoff ou o onboard.');return}
  var c=cliGet(nm);cliAppend(c,'kickoff',k);cliAppend(c,'onboard',bo);cliOpen[c.id]=true;$('#cxF').reset();if(document.activeElement)document.activeElement.blur();save();render();toast('Salvo na caixa de '+c.name+'.')});
 function crToCli(l){l=crMat(l.id);if(!l)return;var qa=function(list,m){m=m||{};return list.filter(function(q){return String(m[q.id]||'').trim()}).map(function(q){return q.q+'\n'+String(m[q.id]).trim()}).join('\n\n')},k=qa(S.crm.kq,l.kick),bo=qa(S.crm.oq,l.onb);
