@@ -155,6 +155,7 @@ textarea{border-radius:16px}
 .dd{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .dd button{border:1px solid var(--line);background:none;border-radius:10px;padding:3px 10px;font-size:12px;font-weight:650}
 .dd button:hover,.qb button:hover{background:var(--act)}
+.dd button:disabled,.qb button:disabled{opacity:.4;cursor:default;background:none}
 .qb{display:flex;gap:6px}
 .qb button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 12px;font-size:12px;font-weight:650}
 .tgl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
@@ -472,7 +473,7 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 <div class="modal" id="m1"><div class="mb"><h2 id="mt">Nova demanda</h2>
 <form id="f1"><div class="fg">
 <label>Demanda<input id="fT" required></label>
-<label>Vencimento<input id="fD" type="date"><div class="qb"><button type="button" data-md="1">+1 dia</button><button type="button" data-md="3">+3 dias</button><button type="button" data-mclr="1">Limpar tags e data</button></div></label>
+<label>Vencimento<input id="fD" type="date"><div class="qb"><button type="button" data-mtoday="1">Hoje</button><button type="button" data-md="1">+1 dia</button><button type="button" data-md="3">+3 dias</button><button type="button" data-mclr="1">Limpar tags e data</button></div></label>
 <div class="full"><div class="tgl">Cliente / projeto</div><div class="tfb" id="fCb"></div><input id="fCn" placeholder="+ novo cliente (digite o nome)" style="margin-top:8px;width:100%"></div>
 <div class="full"><div class="tgl">Tags</div><div class="tfb" id="fTg"></div><div class="sub" id="fTm" style="margin-top:8px"></div></div>
 <label class="full">Status<select id="fS"><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="done">Finalizado</option></select></label>
@@ -759,7 +760,8 @@ function fmtMin(m){m=Math.round(m||0);if(m<60)return m+' min';var h=Math.floor(m
 function tmOpts(sel){return '<option value="0">Sem tempo definido</option>'+TMO.map(function(m){return '<option value="'+m+'"'+(+sel===m?' selected':'')+'>'+fmtMin(m)+'</option>'}).join('')}
 function taskMin(t){return (t.tags||[]).reduce(function(s,i){var g=tagById(i);return s+(g&&g.min?+g.min:0)},0)}
 function timeHtml(t){var m=taskMin(t);return m&&t.status!=='done'?'<div class="tmb">⏱ '+fmtMin(m)+'</div>':''}
-function ddHtml(t){var c=((t.tags&&t.tags.length)||t.date)?'<button data-clr="1" title="Limpar as tags e a data deste cartão">Limpar tags e data</button>':'';var a=t.status!=='done'?'<button data-d="1">+1 dia</button><button data-d="3">+3 dias</button>':'';return (a||c)?'<div class="dd">'+a+c+'</div>':''}
+function hojeBtn(t){var td=iso(T0()),on=t.date===td;return '<button data-today="1"'+(on?' disabled':'')+' title="'+(on?'Já está para hoje':'Colocar a data para hoje')+'">Hoje</button>'}
+function ddHtml(t){var c=((t.tags&&t.tags.length)||t.date)?'<button data-clr="1" title="Limpar as tags e a data deste cartão">Limpar tags e data</button>':'';var a=hojeBtn(t)+(t.status!=='done'?'<button data-d="1">+1 dia</button><button data-d="3">+3 dias</button>':'');return (a||c)?'<div class="dd">'+a+c+'</div>':''}
 var TGP=['#7c3aed','#c026d3','#0ea5e9','#16a34a','#f59e0b','#ef4444','#14b8a6','#6366f1'];
 function ink(h){var m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '#fff';var n=parseInt(m[1],16),r=n>>16,g=(n>>8)&255,bl=n&255;return (r*299+g*587+bl*114)/1000>150?'#1f1235':'#fff'}
 function tgCol(t){return /^#[0-9a-f]{6}$/i.test(t.color||'')?t.color:'#7c3aed'}
@@ -790,7 +792,7 @@ function render(){
  $('#admLg').textContent=S.admin.login;
  rotRender();
  var gs=[['Atrasadas',function(d){return d<0}],['Hoje',function(d){return d===0}],['Próximos 2 dias',function(d){return d>=1&&d<=2}],['Mais tarde',function(d){return d>2}]];
- $('#due').innerHTML=gs.map(function(g){var l=open.filter(function(t){return g[1](diff(t.date))}).sort(byDate);return l.length?'<div class="card" style="margin-bottom:14px"><h3>'+g[0]+' ('+l.length+')</h3>'+l.map(function(t){return '<div class="row task-open" data-id="'+t.id+'" style="cursor:pointer"><div><strong>'+esc(t.title)+'</strong><div class="sub">'+esc(t.client)+'</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span class="'+dueLbl(t)[1]+'">'+fmt(t.date)+'</span><span class="dd" style="margin:0"><button data-d="1">+1 dia</button><button data-d="3">+3 dias</button></span></div></div>'}).join('')+'</div>':''}).join('')||'<div class="card">Nenhum vencimento pendente.</div>';
+ $('#due').innerHTML=gs.map(function(g){var l=open.filter(function(t){return g[1](diff(t.date))}).sort(byDate);return l.length?'<div class="card" style="margin-bottom:14px"><h3>'+g[0]+' ('+l.length+')</h3>'+l.map(function(t){return '<div class="row task-open" data-id="'+t.id+'" style="cursor:pointer"><div><strong>'+esc(t.title)+'</strong><div class="sub">'+esc(t.client)+'</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><span class="'+dueLbl(t)[1]+'">'+fmt(t.date)+'</span><span class="dd" style="margin:0">'+hojeBtn(t)+'<button data-d="1">+1 dia</button><button data-d="3">+3 dias</button></span></div></div>'}).join('')+'</div>':''}).join('')||'<div class="card">Nenhum vencimento pendente.</div>';
  renderProc();renderTagAdmin();renderIns();updBadge();if(!(document.activeElement&&$('#appr').contains(document.activeElement)))renderAppr();var ae2=document.activeElement;if(!(ae2&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae2.tagName)&&$('#agpr').contains(ae2)))agRender();formsRender();applyThemeS();crmRender();pjRender();
 }
 function view(v){var nm=v==='tagsdem'?['','Demanda · Demandas com tags']:(VX[v]?[v,VX[v]]:VIEWS.find(function(x){return x[0]===v}));$('#bc').textContent=nm?nm[1]:'';document.querySelectorAll('.sec').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});var nv=v==='tagsdem'?'dashboard':v==='aprovacao'?'aprovacao-geral':v;document.querySelectorAll('.nav').forEach(function(x){x.classList.toggle('on',x.dataset.v===nv)});try{window.scrollTo(0,0)}catch(e){}}
@@ -800,9 +802,11 @@ $('#navS').innerHTML=nh;$('#navT').innerHTML=nh;
 document.addEventListener('click',function(e){var b=e.target.closest('button,.task,.task-open');if(!b)return;
  if(b.dataset.clr!==undefined){var ch1=b.closest('[data-id]'),tk1=ch1&&S.tasks.find(function(x){return x.id==ch1.dataset.id});if(tk1){tk1.tags=[];tk1.date='';save();render()}return}
  if(b.dataset.mclr!==undefined){mTags=[];$('#fD').value='';renderMTags();return}
+ if(b.dataset.today!==undefined){var ht=b.closest('[data-id]'),tt=ht&&S.tasks.find(function(x){return x.id==ht.dataset.id});if(tt&&tt.date!==iso(T0())){tt.date=iso(T0());save();render()}return}
  if(b.dataset.d!==undefined){var hd0=b.closest('[data-id]'),tk=hd0&&S.tasks.find(function(x){return x.id==hd0.dataset.id});if(tk){tk.date=add(tk.date,+b.dataset.d);save();render()}return}
  if(b.dataset.cb!==undefined){mClient=b.dataset.cb;$('#fCn').value='';return renderMClients()}
  if(b.dataset.di!==undefined){S.ins=S.ins.filter(function(x){return x.id!=b.dataset.di});save();return renderIns()}
+ if(b.dataset.mtoday!==undefined){$('#fD').value=iso(T0());return}
  if(b.dataset.md!==undefined){$('#fD').value=add($('#fD').value||iso(T0()),+b.dataset.md);return}
  if(b.dataset.tg!==undefined){var gi=+b.dataset.tg,gx=mTags.indexOf(gi);if(gx>=0)mTags.splice(gx,1);else mTags.push(gi);return renderMTags()}
  if(b.dataset.tf!==undefined){var fi=+b.dataset.tf,fx=tf.indexOf(fi);if(fx>=0)tf.splice(fx,1);else tf.push(fi);return render()}
