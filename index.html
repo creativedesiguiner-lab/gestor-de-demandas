@@ -383,6 +383,13 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
   <div class="card"><div class="sub">Vencidas</div><div class="met late" id="mD"></div></div>
  </div>
  <div class="tools"><label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="dq" placeholder="Buscar cartões"></label><div class="seg" id="dseg"></div><span class="dc" id="dcnt"></span></div>
+ <div class="tools" id="demFiltros" style="margin:-8px 8px 12px;gap:10px">
+  <select id="fSt" aria-label="Filtrar por status" style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:14px"><option value="">Todos os status</option><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="done">Finalizado</option></select>
+  <select id="fPer" aria-label="Filtrar por prazo" style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:14px"><option value="">Todo prazo</option><option value="late">Atrasadas</option><option value="today">Para hoje</option><option value="week">Próximos 7 dias</option><option value="none">Sem data</option></select>
+  <select id="fOrd" aria-label="Ordenar as demandas" style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:14px"><option value="data">Ordem: data de entrega</option><option value="cliente">Ordem: cliente</option><option value="demanda">Ordem: demanda</option><option value="status">Ordem: status</option></select>
+  <button class="btn" id="expDem" title="Baixar a lista filtrada com cliente, demanda e data de entrega">Exportar demandas</button>
+  <span class="sub" id="fInfo"></span>
+ </div>
  <div class="tfb" id="tfb1" style="margin:0 8px 14px"></div>
  <div class="board" id="board"></div>
 </section>
@@ -705,7 +712,7 @@ var fmt=function(s){return s?P(s).toLocaleDateString('pt-BR'):'Sem data'};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]})};
 function nextD(s,f){if(f==='Diária')return add(s,1);if(f==='Semanal')return add(s,7);var d=P(s);d.setMonth(d.getMonth()+1);return iso(d)}
 var ST=[['todo','A fazer'],['doing','Em andamento'],['done','Finalizado']];var hideTD=false;try{hideTD=localStorage.getItem('demandas-hide-td')==='1'}catch(x){}
-var df='Todos',dq='',tf=[];
+var df='Todos',dq='',tf=[],fSt='',fPer='',fOrd='data';
 var VIEWS=[['dashboard','Demanda'],['projetos','Projetos'],['rotina','Rotina'],['clientes','Clientes'],['operacional','Operacional'],['aprovacao-geral','Aprovação'],['formularios','Formulários'],['insights','Insights'],['processos','Processos']];
 /* Abas escondidas do menu (dados mantidos): Ciclo do cliente, Vencimentos. Post avulso fica dentro de Aprovação. */
 var VX={ciclo:'Ciclo do cliente',vencimentos:'Vencimentos',aprovacao:'Aprovação · Post avulso','aprovacao-geral':'Aprovação · Aprovação geral'};
@@ -778,10 +785,27 @@ function tgCol(t){return /^#[0-9a-f]{6}$/i.test(t.color||'')?t.color:'#7c3aed'}
 function tgSty(t){return '--c:'+tgCol(t)+';--ink:'+ink(tgCol(t))}
 function tagById(i){return S.tags.find(function(x){return x.id==i})}
 function tagOk(t){return !tf.length||(t.tags||[]).some(function(i){return tf.indexOf(+i)>=0})}
+/* ===== Filtro e ordem das demandas ===== */
+function demPrazo(t){if(!t.date)return 'none';var d=diff(t.date);if(d<0)return 'late';if(d===0)return 'today';if(d<=7)return 'week';return 'soon'}
+function demFiltro(t){if(df!=='Todos'&&t.client!==df)return false;if(dq&&String(t.title||'').toLowerCase().indexOf(dq)<0)return false;if(!tagOk(t))return false;if(fSt&&t.status!==fSt)return false;if(fPer&&demPrazo(t)!==fPer)return false;return true}
+function demSort(a,b){if(fOrd==='cliente'){var c=String(a.client||'').localeCompare(String(b.client||''),'pt-BR');if(c)return c;return byDate(a,b)}
+ if(fOrd==='demanda')return String(a.title||'').localeCompare(String(b.title||''),'pt-BR');
+ if(fOrd==='status'){var s=String(a.status||'').localeCompare(String(b.status||''));if(s)return s;return byDate(a,b)}
+ return byDate(a,b)}
+function demData(s){if(!s)return 'SEM DATA';var d=P(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}
+function demListaFiltrada(){return S.tasks.filter(demFiltro).slice().sort(demSort)}
+function demTexto(){return demListaFiltrada().map(function(t){return String(t.client||'SEM CLIENTE')+'\n'+String(t.title||'')+'\n'+demData(t.date)}).join('\n\n')}
+function demExport(){var l=demListaFiltrada(),txt=demTexto();
+ if(!l.length){toast('Nada para exportar com esses filtros.');return}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt)}catch(e){}
+ var a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+ a.href=u;a.download='demandas-'+iso(T0())+'.txt';document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(u);if(a.parentNode)a.parentNode.removeChild(a)},1500);
+ toast(l.length+(l.length===1?' demanda exportada.':' demandas exportadas.'))}
 function tagsHtml(t){var l=(t.tags||[]).map(tagById).filter(Boolean);return l.length?'<div class="tgs">'+l.map(function(g){return '<span class="tgc" style="'+tgSty(g)+'">'+esc(g.name)+'</span>'}).join('')+'</div>':''}
 function tfHtml(h){if(!S.tags.length)return h?'<span class="sub">Você ainda não criou tags. Vá em Processos › Tags para criar.</span>':'';return '<span class="sub">Filtrar por tag:</span>'+S.tags.map(function(t){return '<button class="tgf'+(tf.indexOf(t.id)>=0?' on':'')+'" data-tf="'+t.id+'" style="'+tgSty(t)+'">'+esc(t.name)+'</button>'}).join('')+(tf.length?'<button class="ghost" style="padding:5px 14px;font-size:13px" data-tfclr>Limpar</button>':'')}
 function tbar(m){var D=1440,p=Math.min(100,m/D*100);if(m>0&&p<2)p=2;return '<div class="tbar" title="Tempo previsto em relação às 24h do dia"><div class="tbl"><span>⏱ '+fmtMin(m)+' previstos</span><b>'+(m>D?'Passou '+fmtMin(m-D):'Restam '+fmtMin(D-m))+'</b></div><div class="tbt"><i class="'+(m>D?'over':'')+'" style="width:'+p.toFixed(1)+'%"></i></div></div>'}
-function kanban(fl,cn){var tot=0,L={},M={};ST.forEach(function(s){L[s[0]]=S.tasks.filter(function(t){return t.status===s[0]&&fl(t)}).sort(byDate);M[s[0]]=L[s[0]].reduce(function(a,t){return a+taskMin(t)},0)});
+function kanban(fl,cn){var tot=0,L={},M={};ST.forEach(function(s){L[s[0]]=S.tasks.filter(function(t){return t.status===s[0]&&fl(t)}).sort(demSort);M[s[0]]=L[s[0]].reduce(function(a,t){return a+taskMin(t)},0)});
  var h=ST.map(function(s){var l=L[s[0]];tot+=l.length;return '<div class="col" data-st="'+s[0]+'">'+(s[0]!=='done'?tbar(M[s[0]]):'')+'<div class="ch"><span>'+s[1]+'</span><span><span class="cnt">'+l.length+'</span>'+(s[0]==='done'&&l.length?' <button class="btn d" style="padding:3px 12px;font-size:12px" data-clrdone="'+l.map(function(t){return t.id}).join(',')+'">Apagar todas</button>':'')+'</span></div>'+l.map(function(t){return card(t,1)}).join('')+'<button class="add" data-new data-st="'+s[0]+'"'+(cn?' data-cn="'+esc(cn)+'"':'')+'><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar cartão</button></div>'}).join('');return {h:h,n:tot}}
 function byDate(a,b){if(!a.date||!b.date)return (a.date?0:1)-(b.date?0:1);return a.date.localeCompare(b.date)}
 function render(){
@@ -791,7 +815,7 @@ function render(){
  $('#mB').textContent=T.filter(function(t){return t.status==='doing'}).length;
  $('#mC').textContent=open.filter(function(t){var d=diff(t.date);return d>=0&&d<=2}).length;
  $('#mD').textContent=open.filter(function(t){return diff(t.date)<0}).length;
- var kd=kanban(function(t){return (df==='Todos'||t.client===df)&&(!dq||t.title.toLowerCase().indexOf(dq)>=0)&&tagOk(t)});$('#board').innerHTML=kd.h;$('#dcnt').textContent=kd.n+' cartões';
+ var kd=kanban(demFiltro);$('#board').innerHTML=kd.h;var fi=$('#fInfo');if(fi)fi.textContent=kd.n+' de '+T.length+' demanda(s)'+((fSt||fPer||df!=='Todos'||dq)?' com filtro':'');$('#dcnt').textContent=kd.n+' cartões';
  var kt=kanban(function(t){return (t.tags||[]).some(tagById)&&tagOk(t)});$('#tboard').innerHTML=kt.h;$('#tcnt').textContent=kt.n+' cartões';
  $('#tfb1').innerHTML=tfHtml(false);$('#tfb2').innerHTML=tfHtml(true);
  $('#v-dashboard').classList.toggle('hide-td',hideTD);var th=$('#tgHide');th.classList.toggle('on',!hideTD);th.setAttribute('aria-checked',String(!hideTD));
@@ -885,6 +909,10 @@ $('#admPwF').addEventListener('submit',function(e){e.preventDefault();var a=$('#
 if($('#newRec'))$('#newRec').onclick=function(){$('#f2').reset();$('#rD').value=add(iso(T0()),1);$('#m2').classList.add('show')};
 $('#f2').addEventListener('submit',function(e){e.preventDefault();S.recs.push({id:S.n++,client:$('#rC').value.trim(),title:$('#rT').value.trim(),freq:$('#rF').value,date:$('#rD').value});save();$('#m2').classList.remove('show');runRecs();render()});
 $('#dq').addEventListener('input',function(){dq=this.value.toLowerCase();render()});
+$('#fSt').addEventListener('change',function(){fSt=this.value;render()});
+$('#fPer').addEventListener('change',function(){fPer=this.value;render()});
+$('#fOrd').addEventListener('change',function(){fOrd=this.value;render()});
+$('#expDem').addEventListener('click',demExport);
 var dragId=null;
 document.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.task');if(!c)return;dragId=+c.dataset.id;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',String(dragId))}catch(x){}});
 document.addEventListener('dragend',function(){dragId=null;document.querySelectorAll('.drag,.over').forEach(function(x){x.classList.remove('drag','over')})});
