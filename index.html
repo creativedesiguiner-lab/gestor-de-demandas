@@ -375,7 +375,7 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 <main class="main">
 <div class="bar"><div class="bc">Demandas · <b id="bc">Demanda</b></div><button class="ghost" id="barColors" type="button" title="Cores do site"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.9 3.9 0 0 0 21 10.5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>Cores</button></div>
 <section class="sec on" id="v-dashboard">
- <div class="top"><div><h1>Demanda</h1><div class="sub" id="hoje"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="tgHide" role="switch" aria-checked="true" title="Ligar/desligar a exibição de tags e datas nos cartões"><span class="sw"><i></i></span>Tags e datas</button><button class="btn" id="goTags" style="display:inline-flex;align-items:center;gap:8px"><svg class="i" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>Tags</button><button class="btn p" data-new>+ Nova demanda</button></div></div>
+ <div class="top"><div><h1>Demanda</h1><div class="sub" id="hoje"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="tgHide" role="switch" aria-checked="true" title="Ligar/desligar a exibição de tags e datas nos cartões"><span class="sw"><i></i></span>Tags e datas</button><button class="btn" id="goTags" style="display:inline-flex;align-items:center;gap:8px"><svg class="i" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>Tags</button><button class="btn" data-bulk title="Lançar várias demandas de uma vez para um cliente">Várias demandas</button><button class="btn p" data-new>+ Nova demanda</button></div></div>
  <div class="grid">
   <div class="card"><div class="sub">A fazer</div><div class="met" id="mA"></div></div>
   <div class="card"><div class="sub">Em andamento</div><div class="met" id="mB"></div></div>
@@ -480,6 +480,16 @@ a.btn.wa[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 <label class="full">Observação<textarea id="fN"></textarea></label></div>
 <datalist id="cl"></datalist>
 <div class="act"><button type="button" class="btn d" id="del">Excluir</button><div><button type="button" class="btn" data-close>Cancelar</button><button class="btn p">Salvar</button></div></div></form></div></div>
+
+<div class="modal" id="mBulk"><div class="mb"><h2>Adicionar demandas em massa</h2>
+<div class="sub" style="margin-bottom:12px">Cole a lista, uma demanda por linha. Linhas vazias e marcadores como "-" ou "1." são ignorados.</div>
+<form id="fBulk"><div class="fg">
+<label class="full">Cliente / projeto<select id="bCli"></select></label>
+<label class="full">Demandas<textarea id="bTx" rows="10" placeholder="Criar arte do story&#10;Aprovar texto do feed&#10;Enviar relatório do mês"></textarea></label>
+<label>Vencimento (opcional)<input id="bD" type="date"></label>
+<label>Status<select id="bS"><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="done">Finalizado</option></select></label>
+</div><div class="er" id="bE"></div>
+<div class="act"><span class="sub" id="bCnt"></span><div><button type="button" class="btn" data-close>Cancelar</button><button class="btn p">Adicionar</button></div></div></form></div></div>
 
 <div class="modal" id="mProp"><div class="mb" style="width:min(900px,100%)"><div class="act" style="margin:0 0 12px;align-items:center"><h2 style="margin:0">Proposta</h2><button type="button" class="btn" data-pclose>Fechar</button></div><div class="tgl">Pacote</div><div class="seg" id="propSeg" style="display:inline-flex;margin-bottom:8px"></div><div class="sub" id="propWhy" style="margin-bottom:10px"></div><iframe id="propFr" title="Prévia da proposta" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:16px;background:#fff"></iframe><div class="act"><span></span><div><button type="button" class="btn" data-pdl>⬇ Baixar HTML</button><button type="button" class="btn p" data-pprint>Imprimir / salvar PDF</button></div></div></div></div>
 <div class="modal" id="mLead"><div class="mb" id="mLeadB"></div></div>
@@ -832,8 +842,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,.ta
   var ids={};del.forEach(function(t){ids[t.id]=1});
   S.tasks=S.tasks.filter(function(t){return !ids[t.id]});save();return render()}
  if(b.dataset.v){view(b.dataset.v);if(b.dataset.v==='aprovacao-geral')agRender();if(b.dataset.v==='formularios')formsRender();return}
+ if(b.hasAttribute('data-bulk')||b.hasAttribute('data-bulkc'))return openBulk(b.dataset.bulkc||(df!=='Todos'?df:''));
  if(b.hasAttribute('data-new'))return openTask(null,b.dataset.st,b.dataset.cn||'',b.closest('#v-tagsdem')?tf.slice():null);
- if(b.hasAttribute('data-close')){$('#m1').classList.remove('show');$('#m2').classList.remove('show');$('#m3').classList.remove('show');return}
+ if(b.hasAttribute('data-close')){$('#m1').classList.remove('show');$('#m2').classList.remove('show');$('#m3').classList.remove('show');$('#mBulk').classList.remove('show');return}
  if(b.dataset.delrec){S.recs=S.recs.filter(function(r){return r.id!=b.dataset.delrec});save();return render()}
  if(b.dataset.mv){var t=S.tasks.find(function(x){return x.id==b.closest('.task').dataset.id});var i=ST.findIndex(function(s){return s[0]===t.status})+(+b.dataset.mv);t.status=ST[i][0];save();return render()}
  if(b.classList.contains('task')||b.classList.contains('task-open'))openTask(+b.dataset.id)});
@@ -847,6 +858,26 @@ $('#f1').addEventListener('submit',function(e){e.preventDefault();var d={title:$
  save();$('#m1').classList.remove('show');render()});
 $('#m1').addEventListener('keydown',function(e){if(e.key!=='Enter'||e.isComposing||e.shiftKey)return;var t=e.target,g=t.tagName;if(g==='TEXTAREA'){if(!(e.ctrlKey||e.metaKey))return}else if(g!=='INPUT'&&g!=='SELECT')return;e.preventDefault();var f=$('#f1');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))});
 $('#del').onclick=function(){if(!confirm('Excluir esta demanda?'))return;S.tasks=S.tasks.filter(function(x){return x.id!==editing});save();$('#m1').classList.remove('show');render()};
+/* ===== Adicionar demandas em massa ===== */
+function bulkLines(txt){return String(txt||'').replace(/\r/g,'').split('\n').map(function(l){return l.replace(/^\s*(?:[-*•–—]+|\d+[.)])\s*/,'').replace(/\s+/g,' ').trim()}).filter(function(l){return l.length})}
+function openBulk(cli){
+ if(!$('#mBulk'))return;
+ var cls=(S.clients||[]).map(function(c){return c.name}),cur=String(cli||'');
+ if(cur&&cls.indexOf(cur)<0)cls.unshift(cur);
+ if(!cls.length){toast('Cadastre um cliente primeiro.');return}
+ $('#fBulk').reset();$('#bE').textContent='';$('#bCnt').textContent='';
+ $('#bCli').innerHTML=cls.map(function(n){return '<option value="'+esc(n)+'"'+(n===cur?' selected':'')+'>'+esc(n)+'</option>'}).join('');
+ $('#mBulk').classList.add('show');
+ setTimeout(function(){var t=$('#bTx');if(t)t.focus()},30);
+}
+$('#fBulk').addEventListener('submit',function(e){e.preventDefault();
+ var cli=$('#bCli').value.trim(),lines=bulkLines($('#bTx').value),dt=$('#bD').value,st=$('#bS').value;
+ if(!cli){$('#bE').textContent='Escolha o cliente.';return}
+ if(!lines.length){$('#bE').textContent='Escreva pelo menos uma demanda, uma por linha.';return}
+ lines.forEach(function(t){S.tasks.push({id:S.n++,title:t.slice(0,300),client:cli,date:dt,status:st,notes:'',tags:[]})});
+ save();$('#mBulk').classList.remove('show');$('#fBulk').reset();$('#bE').textContent='';$('#bCnt').textContent='';render();
+ toast(lines.length+(lines.length===1?' demanda adicionada em ':' demandas adicionadas em ')+cli+'.')});
+$('#bTx').addEventListener('input',function(){var n=bulkLines(this.value).length;$('#bCnt').textContent=n?(n+(n===1?' demanda pronta':' demandas prontas')):''});
 $('#admPwF').addEventListener('submit',function(e){e.preventDefault();var a=$('#cPw').value,b=$('#cPw2').value,m=$('#cPm');
  if(a!==b){m.style.color='#dc2626';m.textContent='As senhas não são iguais.';return}
  if(a.length<3){m.style.color='#dc2626';m.textContent='Use pelo menos 3 caracteres.';return}
@@ -1675,7 +1706,7 @@ function svRender(force){var L=$('#svList'),a=document.activeElement;if(!L||(!fo
 function cliRender(force){svRender(force);var L=$('#clist');if(!L)return;var a=document.activeElement;if(!force&&a&&L.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox')return;
  L.innerHTML=S.clients.map(function(c){var n=S.tasks.filter(function(t){return t.client===c.name}).length,o=!!cliOpen[c.id],hk=String(c.kickoff||'').trim(),hb=String(c.onboard||'').trim(),cs=(c.svcs||[]).map(function(i){var s=S.svcs.find(function(x){return x.id===i});return s&&s.name}).filter(Boolean);
   return '<div class="row" style="flex-direction:column;align-items:stretch;gap:0"><div style="display:flex;align-items:center;gap:10px"><button type="button" class="ahd" data-cxo="'+c.id+'" aria-expanded="'+o+'"><span class="ahl"><strong>'+esc(c.name)+'</strong><span class="sub">'+(cs.length?esc(cs.join(' · ')):'Nenhum serviço marcado')+'</span><span class="sub">Login: '+esc(c.login)+' · '+(c.pass?'senha definida':'sem senha')+' · '+n+' demanda(s) · Kickoff '+(hk?'✓':'—')+' · Onboard '+(hb?'✓':'—')+'</span></span><span class="chev">'+(o?'▲':'▼')+'</span></button><button class="ghost" style="display:inline-flex" data-ec="'+c.id+'">Gerir acesso</button></div>'+
-   (o?'<div class="abody"><div class="tgl">Serviços que fazemos para este cliente</div><div class="tfb" style="margin-bottom:12px">'+(S.svcs.map(function(s){return '<label class="inl" style="color:var(--text);font-size:14px;margin-right:10px"><input type="checkbox" data-cxs="'+c.id+'|'+esc(s.id)+'"'+((c.svcs||[]).indexOf(s.id)>=0?' checked':'')+'> '+esc(s.name)+'</label>'}).join('')||'<span class="sub">Cadastre os serviços na caixa “Serviços que fazemos”.</span>')+'</div><label>Kickoff<textarea data-cxk="'+c.id+'" rows="8">'+esc(c.kickoff||'')+'</textarea></label><label style="margin-top:10px">Onboard<textarea data-cxb="'+c.id+'" rows="8">'+esc(c.onboard||'')+'</textarea></label><div class="fb" style="margin:8px 0 0;align-items:center"><button type="button" class="btn" data-cxc="kickoff|'+c.id+'">Copiar kickoff</button><button type="button" class="btn" data-cxc="onboard|'+c.id+'">Copiar onboard</button><span class="sub">As alterações são salvas automaticamente.</span></div></div>':'')+'</div>'}).join('')||'<div class="sub">Nenhum cliente cadastrado. Use a caixa acima ou + Novo cliente.</div>'}
+   (o?'<div class="abody"><div class="fb" style="margin:0 0 12px"><button type="button" class="btn" data-bulkc="'+esc(c.name)+'">Várias demandas de uma vez</button><span class="sub" style="margin-left:8px">Uma por linha.</span></div><div class="tgl">Serviços que fazemos para este cliente</div><div class="tfb" style="margin-bottom:12px">'+(S.svcs.map(function(s){return '<label class="inl" style="color:var(--text);font-size:14px;margin-right:10px"><input type="checkbox" data-cxs="'+c.id+'|'+esc(s.id)+'"'+((c.svcs||[]).indexOf(s.id)>=0?' checked':'')+'> '+esc(s.name)+'</label>'}).join('')||'<span class="sub">Cadastre os serviços na caixa “Serviços que fazemos”.</span>')+'</div><label>Kickoff<textarea data-cxk="'+c.id+'" rows="8">'+esc(c.kickoff||'')+'</textarea></label><label style="margin-top:10px">Onboard<textarea data-cxb="'+c.id+'" rows="8">'+esc(c.onboard||'')+'</textarea></label><div class="fb" style="margin:8px 0 0;align-items:center"><button type="button" class="btn" data-cxc="kickoff|'+c.id+'">Copiar kickoff</button><button type="button" class="btn" data-cxc="onboard|'+c.id+'">Copiar onboard</button><span class="sub">As alterações são salvas automaticamente.</span></div></div>':'')+'</div>'}).join('')||'<div class="sub">Nenhum cliente cadastrado. Use a caixa acima ou + Novo cliente.</div>'}
 $('#v-clientes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
  if(d.cxo){cliOpen[d.cxo]=!cliOpen[d.cxo];return cliRender(true)}
  if(d.cxc){var p=d.cxc.split('|'),c=S.clients.find(function(x){return String(x.id)===p[1]});if(c){var tx=String(c[p[0]]||'').trim();if(tx)copyTxt(tx);else toast('Está vazio.')}}});
