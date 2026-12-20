@@ -225,6 +225,7 @@ textarea{border-radius:16px}
 .ppb{display:grid;grid-template-columns:1.3fr .9fr;gap:18px;padding:14px 30px 28px;align-items:stretch}
 .ppl h3,.ppr span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .ppl ul{list-style:none;margin:0;padding:0}.ppl li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}.ppl li:before{content:"✓";position:absolute;left:4px;font-weight:900;color:var(--pri)}
+.ppl li{color:#9b93b3;cursor:pointer;transition:color .25s;user-select:none}.ppl li:hover{color:var(--muted)}.ppl li.on{color:var(--ink,#1f1235);font-weight:600}.ppl li:before{color:#c9c3da;transition:color .25s}.ppl li.on:before{color:var(--pri)}
 .ppr{background:var(--col);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;justify-content:center;text-align:center}.ppr b{font-size:34px;letter-spacing:-.5px}
 .ppr .btn.p{background:var(--ppg)!important;color:#fff!important;width:100%}
 .ppf{padding:0 30px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -1820,6 +1821,9 @@ $('#v-projetos').addEventListener('focusout',function(e){if(e.target.dataset&&(e
 
 render();if(CP)view('aprovacao-geral');
 }
+</script>
+<script>
+document.addEventListener("click",function(e){var li=e.target.closest&&e.target.closest(".ppl li");if(li)li.classList.toggle("on")});
 </script>
 </body>
 </html>
