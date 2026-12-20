@@ -200,8 +200,11 @@ h2.big{font-size:clamp(36px,3.9vw,64px);font-weight:480;letter-spacing:-.04em;li
 .money{font-size:50px;font-weight:540;letter-spacing:-.05em;line-height:1;margin:6px 0 20px;font-variant-numeric:tabular-nums}
 .money span{font-size:16px;letter-spacing:0;font-weight:400;color:#b8c0e0;margin-left:4px}
 .offer ul{list-style:none;padding:0;margin:20px 0 14px;display:grid;gap:10px;font-size:15px;line-height:1.4;color:#d0d6f2}
-.offer li{display:flex;gap:10px}
-.offer li svg{flex:none;width:18px;height:18px;color:#8ea4ff;margin-top:1px}
+.offer li{display:flex;gap:10px;color:#6b7399;cursor:pointer;transition:color .25s;user-select:none}
+.offer li:not(.opt):hover{color:#aab4dc}
+.offer li.on{color:#fff}
+.offer li svg{flex:none;width:18px;height:18px;color:#4a5582;margin-top:1px;transition:color .25s}
+.offer li.on svg{color:#8ea4ff}
 .chips{display:flex;flex-direction:column;gap:8px;margin:0 0 18px;min-height:0}
 .chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:550;background:linear-gradient(110deg,#2342ffcc,#6077ffcc);border:1px solid #c3d0ff66;box-shadow:0 0 24px #3555ff66;will-change:transform}
 .chip svg{width:17px;height:17px}
@@ -4889,6 +4892,7 @@ void main() {
 </script>
 <script>
 (function(){var b=document.querySelector('[data-next]');if(!b)return;b.addEventListener('click',function(){var y=window.scrollY+innerHeight*.35;var tops=[].slice.call(document.querySelectorAll('main > section')).map(function(s){return s.getBoundingClientRect().top+window.scrollY}).filter(function(t){return t>y+4}).sort(function(a,c){return a-c});if(tops.length)window.scrollTo({top:tops[0],behavior:'smooth'})})})();
+document.addEventListener("click",function(e){var li=e.target.closest&&e.target.closest(".offer li");if(li&&!li.classList.contains("opt"))li.classList.toggle("on")});
 </script>
 </body>
 </html>
