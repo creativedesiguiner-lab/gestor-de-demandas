@@ -372,12 +372,11 @@ body.is-loading .hero-meta,body.is-loading .scroll-hint,body.is-loading .hero-su
 .funil .sticky{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
 .fn{position:relative;width:min(620px,80vw);height:min(44vh,420px)}
 .fn i{position:absolute;inset:0;display:block}
-.fn-digital i{clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);background:linear-gradient(180deg,#4a63ff,#1d2a7a)}
-.fn-fisico i{clip-path:polygon(36% 0,64% 0,100% 100%,0 100%);background:linear-gradient(180deg,#1d2a7a,#4a63ff)}
-.fn .d{position:absolute;top:-12px;width:12px;height:12px;border-radius:50%;background:#F4CA52;box-shadow:0 0 12px #F4CA52;opacity:0;animation:fnFall 3.2s linear infinite}
-.fn .d.out{top:auto;bottom:0;animation:fnOut 2.6s ease-in infinite}
-@keyframes fnFall{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(min(44vh,420px));opacity:0}}
-@keyframes fnOut{0%{transform:translateY(0);opacity:1}100%{transform:translateY(60px);opacity:0}}
+.fn-digital i,.fn-fisico i{clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
+.fn-digital i{background:linear-gradient(180deg,#4a63ff,#1d2a7a)}
+.fn-fisico i{background:linear-gradient(180deg,#4a63ff,#1d2a7a)}
+.fn .d{position:absolute;width:12px;height:12px;border-radius:50%;background:#F4CA52;box-shadow:0 0 12px #F4CA52;opacity:0;animation:fnDrop 3.4s linear infinite}
+@keyframes fnDrop{0%{top:var(--y0);left:var(--x0);opacity:0}8%{opacity:1}100%{top:var(--y1);left:var(--x1);opacity:0}}
 .fn-cap{font-size:clamp(20px,2vw,30px);max-width:700px;color:#d6ddff;line-height:1.35}
 @keyframes hotPulse{0%,100%{box-shadow:0 0 0 0 #3555ff40}50%{box-shadow:0 0 70px 8px #3555ffaa}}
 .offer.hot{animation:hotPulse 2.6s ease-in-out infinite}
@@ -446,7 +445,7 @@ body.is-loading .hero-meta,body.is-loading .scroll-hint,body.is-loading .hero-su
       </h1>
       <div class="hero-meta">
         <p>O digital ajuda o cliente a lembrar de você, ir até a loja, pedir e voltar.</p>
-        <div class="row"><a class="cta" href="#planos" data-goto>Ver os planos <svg><use href="#arrow"/></svg></a><span class="muted">proposta para 2 empresas</span></div>
+        <div class="row"><a class="cta" href="#planos" data-goto>Ver os planos <svg><use href="#arrow"/></svg></a></div>
       </div>
       <div class="scroll-hint"><span>role a página</span><i></i></div>
     </div>
@@ -506,7 +505,7 @@ body.is-loading .hero-meta,body.is-loading .scroll-hint,body.is-loading .hero-su
   <section class="ch funil" id="funil-digital" data-nome="Funil digital">
     <div class="sticky">
       <p class="kicker center">1 · Digital</p>
-      <div class="fn fn-digital"><i></i><span class="d" style="left:12%;animation-delay:0.00s"></span><span class="d" style="left:22%;animation-delay:0.22s"></span><span class="d" style="left:32%;animation-delay:0.44s"></span><span class="d" style="left:42%;animation-delay:0.66s"></span><span class="d" style="left:52%;animation-delay:0.88s"></span><span class="d" style="left:62%;animation-delay:1.10s"></span><span class="d" style="left:72%;animation-delay:1.32s"></span><span class="d" style="left:82%;animation-delay:1.54s"></span><span class="d" style="left:18%;animation-delay:1.76s"></span><span class="d" style="left:38%;animation-delay:1.98s"></span><span class="d" style="left:58%;animation-delay:2.20s"></span><span class="d" style="left:78%;animation-delay:2.42s"></span><span class="d" style="left:48%;animation-delay:2.64s"></span><span class="d" style="left:28%;animation-delay:2.86s"></span></div>
+      <div class="fn fn-digital"><i></i><span class="d" style="--x0:39.4%;--x1:44.4%;--y0:-4%;--y1:100%;animation-delay:0.00s"></span><span class="d" style="--x0:59.1%;--x1:43.2%;--y0:-4%;--y1:100%;animation-delay:0.24s"></span><span class="d" style="--x0:52.2%;--x1:47.9%;--y0:-4%;--y1:100%;animation-delay:0.48s"></span><span class="d" style="--x0:23.5%;--x1:50.1%;--y0:-4%;--y1:100%;animation-delay:0.72s"></span><span class="d" style="--x0:22.2%;--x1:48.9%;--y0:-4%;--y1:46.9%;animation-delay:0.96s"></span><span class="d" style="--x0:25.4%;--x1:48.8%;--y0:-4%;--y1:67.3%;animation-delay:1.20s"></span><span class="d" style="--x0:27.4%;--x1:45.6%;--y0:-4%;--y1:61.9%;animation-delay:1.44s"></span><span class="d" style="--x0:76.9%;--x1:51.2%;--y0:-4%;--y1:55.7%;animation-delay:1.68s"></span><span class="d" style="--x0:78.6%;--x1:42.7%;--y0:-4%;--y1:68.2%;animation-delay:1.92s"></span><span class="d" style="--x0:37.4%;--x1:44.3%;--y0:-4%;--y1:48.2%;animation-delay:2.16s"></span><span class="d" style="--x0:38.5%;--x1:55.1%;--y0:-4%;--y1:49.9%;animation-delay:2.40s"></span><span class="d" style="--x0:54.9%;--x1:52.2%;--y0:-4%;--y1:55.1%;animation-delay:2.64s"></span><span class="d" style="--x0:52.9%;--x1:43.0%;--y0:-4%;--y1:46.6%;animation-delay:2.88s"></span><span class="d" style="--x0:32.4%;--x1:52.9%;--y0:-4%;--y1:56.5%;animation-delay:3.12s"></span></div>
       <p class="fn-cap">Muita gente entra no topo e desce até o fundo do anúncio.</p>
     </div>
   </section>
@@ -514,7 +513,7 @@ body.is-loading .hero-meta,body.is-loading .scroll-hint,body.is-loading .hero-su
   <section class="ch funil" id="funil-fisico" data-nome="Funil físico">
     <div class="sticky">
       <p class="kicker center">2 · No físico</p>
-      <div class="fn fn-fisico"><i></i><span class="d" style="left:44%;animation-delay:0.00s"></span><span class="d" style="left:50%;animation-delay:0.70s"></span><span class="d" style="left:56%;animation-delay:1.40s"></span><span class="d out" style="left:14%;animation-delay:0.00s"></span><span class="d out" style="left:24%;animation-delay:0.30s"></span><span class="d out" style="left:34%;animation-delay:0.60s"></span><span class="d out" style="left:44%;animation-delay:0.90s"></span><span class="d out" style="left:54%;animation-delay:1.20s"></span><span class="d out" style="left:64%;animation-delay:1.50s"></span><span class="d out" style="left:74%;animation-delay:1.80s"></span><span class="d out" style="left:84%;animation-delay:2.10s"></span><span class="d out" style="left:30%;animation-delay:2.40s"></span><span class="d out" style="left:70%;animation-delay:2.70s"></span></div>
+      <div class="fn fn-fisico"><i></i><span class="d" style="--x0:47.8%;--x1:51.0%;--y0:-4%;--y1:100%;animation-delay:0.00s"></span><span class="d" style="--x0:49.4%;--x1:47.6%;--y0:-4%;--y1:100%;animation-delay:1.10s"></span><span class="d" style="--x0:53.5%;--x1:52.4%;--y0:-4%;--y1:100%;animation-delay:2.20s"></span><span class="d" style="--x0:45.9%;--x1:51.2%;--y0:35.3%;--y1:100%;animation-delay:0.30s"></span><span class="d" style="--x0:56.0%;--x1:53.7%;--y0:32.9%;--y1:100%;animation-delay:0.60s"></span><span class="d" style="--x0:57.7%;--x1:43.9%;--y0:34.2%;--y1:100%;animation-delay:0.90s"></span><span class="d" style="--x0:54.1%;--x1:44.4%;--y0:34.9%;--y1:100%;animation-delay:1.20s"></span><span class="d" style="--x0:42.6%;--x1:52.7%;--y0:37.6%;--y1:100%;animation-delay:1.50s"></span><span class="d" style="--x0:51.2%;--x1:56.0%;--y0:33.1%;--y1:100%;animation-delay:1.80s"></span><span class="d" style="--x0:53.1%;--x1:51.5%;--y0:35.8%;--y1:100%;animation-delay:2.10s"></span><span class="d" style="--x0:49.3%;--x1:55.4%;--y0:39.4%;--y1:100%;animation-delay:2.40s"></span><span class="d" style="--x0:49.6%;--x1:52.6%;--y0:30.6%;--y1:100%;animation-delay:2.70s"></span><span class="d" style="--x0:53.2%;--x1:52.4%;--y0:39.9%;--y1:100%;animation-delay:3.00s"></span></div>
       <p class="fn-cap">Menos gente entra, mais gente sai no fundo.</p>
     </div>
   </section>
